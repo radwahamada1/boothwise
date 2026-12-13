@@ -3,7 +3,10 @@ Usage: py -3.12 synth.py cues.json out.wav"""
 import json, sys, wave
 import numpy as np
 
-SR, DUR = 44100, 36.0
+SR = 44100
+CUES = json.load(open(sys.argv[1], encoding="utf-8"))
+META = {c["k"]: c["t"] for c in CUES if c["k"].startswith("_")}
+DUR, END = META.get("_dur", 36.0), META.get("_end", 31.6)
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)
@@ -45,29 +48,29 @@ CH = [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [55, 60, 64]), (55, [55, 59, 
 # intro: drone and quiet clock until the zoom
 put(pad([note(45), note(52)], 4.4) * .5, 0, .5)
 for i in range(9): put(hat(), i * .5, .12, .3)
-# main groove 4.4 - 31.6
+# main groove 4.4 - END
 t0 = 4.4
-for bar in range(14):
+for bar in range(60):
     b = t0 + bar * 2
-    if b >= 31.6: break
+    if b >= END: break
     root, chord = CH[bar % 4]
     put(pad([note(n) for n in chord], 2.05), b, .22)
     for s in range(4):
         tb = b + s * BEAT
-        if tb >= 31.6 or 20.2 <= tb < 20.7: continue
+        if tb >= END: continue
         put(kick(), tb, .55)
         if s in (1, 3) and bar > 0: put(snare(), tb, .32)
         put(hat(), tb + .25, .18, .35)
     for e in range(8):
         te = b + e * .25
-        if te < 31.6: put(pluck(note(root - 12), .3, 9), te, .28 if e % 2 == 0 else .18)
+        if te < END: put(pluck(note(root - 12), .3, 9), te, .28 if e % 2 == 0 else .18)
     if b >= 8.8:  # arpeggio enters with the company scan
         for q in range(16):
             tq = b + q * .125
-            if tq < 31.6: put(pluck(note(chord[q % 3] + 12 + (12 if q % 8 > 5 else 0)), .2, 18), tq, .07, -.4 if q % 2 else .4)
+            if tq < END: put(pluck(note(chord[q % 3] + 12 + (12 if q % 8 > 5 else 0)), .2, 18), tq, .07, -.4 if q % 2 else .4)
 # ending: lift to C major and let it ring
-put(pad([note(n) for n in (48, 55, 60, 64, 67)], 3.9) * 1.4, 32.05, .4)
-for f in (60, 64, 67, 72): put(bell(note(f + 12), 3, 1.6), 32.05, .1)
+put(pad([note(n) for n in (48, 55, 60, 64, 67)], DUR - END - .45) * 1.4, END + .45, .4)
+for f in (60, 64, 67, 72): put(bell(note(f + 12), 3, 1.6), END + .45, .1)
 
 # ---------- sound effects ----------
 def sfx(k):
@@ -99,7 +102,8 @@ def sfx(k):
     raise KeyError(k)
 
 PAN = {"key": .2, "click": .1, "tick": -.2, "pop": .15}
-for c in json.load(open(sys.argv[1], encoding="utf-8")):
+for c in CUES:
+    if c["k"].startswith("_"): continue
     put(sfx(c["k"]), c["t"], 1.0, PAN.get(c["k"], 0) * (1 if int(c["t"] * 10) % 2 else -1))
 
 # ---------- master ----------

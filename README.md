@@ -14,7 +14,7 @@ Give it a job fair's link and your CV. It tells you which booths to visit, which
 </p>
 
 <p align="center"><a href="demo/boothwise-demo.mp4"><img src="docs/preview.gif" width="480" alt="Boothwise demo preview"></a><br>
-<sub>Preview of the demo. <a href="demo/boothwise-demo.mp4">Watch the full 36-second video with sound.</a></sub></p>
+<sub>Preview of the demo. <a href="demo/boothwise-demo.mp4">Watch the full 60-second video with sound.</a></sub></p>
 
 ---
 
@@ -37,16 +37,20 @@ Boothwise reads the whole fair for you, checks every job it mentions, and hands 
 
 ## Screenshots
 
-These frames are from the demo video. The demo uses real exhibitor names from the AmCham Egypt Career Expo 2026 and a made-up CV.
+These frames are from the demo video. The demo uses real exhibitor names and public company facts from the AmCham Egypt Career Expo 2026, and a made-up CV.
 
 | | |
 |---|---|
-| <img src="docs/screenshots/01-hook.png" width="400" alt="46 companies, only 1 confirmed job open to a fresh grad"> | <img src="docs/screenshots/02-paste-link.png" width="400" alt="Pasting the fair link and dropping in a CV"> |
+| <img src="docs/screenshots/01-hook.png" width="400" alt="The question"> | <img src="docs/screenshots/02-paste-link.png" width="400" alt="Start"> |
 | **The question.** 46 exhibitors, and only one confirmed job a fresh graduate could apply for. | **Start.** Paste the fair's link into your AI agent and add your CV. |
-| <img src="docs/screenshots/03-pick-companies.png" width="400" alt="The 8 companies that fit best"> | <img src="docs/screenshots/04-verify-jobs.png" width="400" alt="Job checks with statuses"> |
-| **Shortlist.** It reads every exhibitor page and picks the ones that fit you. | **Verification.** Each job gets a status from the script: confirmed, listed for this fair, or not verified. |
-| <img src="docs/screenshots/05-cv-match.png" width="400" alt="CV lines matched to requirements"> | <img src="docs/screenshots/06-route.png" width="400" alt="Route and opening line"> |
-| **Match.** Each claim quotes the CV and links to what the company is asking for. The score splits into fit and hiring evidence. | **Route.** A visiting order, an opening line to copy, and a visited checklist. |
+| <img src="docs/screenshots/03-pick-companies.png" width="400" alt="Every exhibitor"> | <img src="docs/screenshots/04-open-roles.png" width="400" alt="Open roles"> |
+| **Every exhibitor.** It reads every exhibitor page and picks the companies that fit you. | **Open roles.** It searches careers pages, job boards, the fair's pages and job sites, and says whether you qualify for each role. |
+| <img src="docs/screenshots/05-verify-jobs.png" width="400" alt="Verification"> | <img src="docs/screenshots/06-company-research.png" width="400" alt="Company research"> |
+| **Verification.** A script checks every job: confirmed open, listed for this fair, or not verified. | **Company research.** What the company does, its AI work, technology, location and hiring process, each with its source. Gaps are labelled. |
+| <img src="docs/screenshots/07-cv-match.png" width="400" alt="CV match"> | <img src="docs/screenshots/08-interview-prep.png" width="400" alt="Interview prep"> |
+| **CV match.** Each claim quotes your CV word for word. The score splits into fit and hiring evidence. | **Interview prep.** Skills likely to be tested, HR and technical practice questions with what a good answer covers, and questions to ask the recruiter. |
+| <img src="docs/screenshots/09-route.png" width="400" alt="Route"> | <img src="docs/screenshots/10-phone-page.png" width="400" alt="Phone page"> |
+| **Route.** A visiting order, an opening line to copy for each booth, and a visited checklist. | **Phone page.** Event dates and venue, a before-you-go checklist, the route and a search of all exhibitors, in one file that works offline. |
 
 ## Install
 
@@ -217,9 +221,9 @@ jobfair.py report <folder>                                            check, sco
 
 ## Demo
 
-- **Video**: [`demo/boothwise-demo.mp4`](demo/boothwise-demo.mp4), 1080 x 1080, 36 seconds, with sound
+- **Video**: [`demo/boothwise-demo.mp4`](demo/boothwise-demo.mp4), 1080 x 1080, 60 seconds, with sound
 - **Interactive version**: download [`demo/index.html`](demo/index.html) and [`demo/boothwise-sound.mp3`](demo/boothwise-sound.mp3) into one folder and open the page. It has play, pause, mute and a scrubber.
-- **Sources**: [`demo/src/`](demo/src) has the animation (`v2.src.html`), the recorder (`rec.mjs`, which drives a headless browser frame by frame), and the soundtrack generator (`synth.py`). The music and sound effects are synthesised from scratch, with no samples.
+- **Sources**: [`demo/src/`](demo/src) has the animation (`v3.src.html`), the recorder (`rec.mjs`, which drives a headless browser frame by frame), and the soundtrack generator (`synth.py`). The music and sound effects are synthesised from scratch, with no samples.
 
 ## Project structure
 

@@ -51,6 +51,13 @@ body{display:grid;place-items:center;font-family:"Segoe UI Variable Display","Se
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 <symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.3"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
 </defs></svg>
 
@@ -143,7 +150,56 @@ body{display:grid;place-items:center;font-family:"Segoe UI Variable Display","Se
       Visited CIB <span id="vc" class="sm" style="margin-left:auto">0 of 8 visited</span></div>
     <div style="height:12px;border-radius:6px;background:#ffffff1c;margin-top:22px;overflow:hidden"><i id="vbar" style="display:block;height:100%;width:0;background:#d8f24a"></i></div>
   </div>
-  <div class="sm ab" style="left:520px;right:72px;top:860px;font-size:23px">Plus interview questions, company facts with sources, and a checklist that works on your phone.</div>
+  <div class="sm ab" style="left:520px;right:72px;top:860px;font-size:23px">Tick each booth as you go. Notes and ticks stay saved on your phone.</div>
+</div>
+
+<!-- R open roles -->
+<div class="l" id="sR">
+  <div class="cap">Finds the roles each company is hiring for,<br><b>wherever they're posted.</b></div>
+  <div class="ab" id="srcs" style="left:72px;right:72px;top:238px;display:flex;gap:12px"></div>
+  <div class="card" id="roles" style="left:72px;right:72px;top:330px;overflow:hidden"></div>
+  <div class="ab" id="rcount" style="left:72px;right:72px;top:880px;font-size:34px;font-weight:700;display:flex;align-items:center;gap:16px"></div>
+</div>
+
+<!-- I company research -->
+<div class="l" id="sI">
+  <div class="cap">Researches every company,<br><b>with a source for each fact.</b></div>
+  <div class="card" style="left:72px;right:72px;top:250px;padding:26px 34px">
+    <div style="display:flex;align-items:center;gap:18px"><span class="num" style="background:#d8f24a;color:#15171a">1</span><div><div style="font-size:38px;font-weight:800;line-height:1.1">CIB</div><div class="sm" style="font-size:22px">Banking &middot; Visit first</div></div></div>
+    <div id="facts" style="margin-top:14px"></div>
+  </div>
+  <div class="ab" id="honest" style="left:72px;right:72px;top:965px;font-size:30px;font-weight:700;display:flex;gap:14px;align-items:center"><svg class="ic" style="font-size:38px;color:#d8f24a"><use href="#i-shield"/></svg>Nothing found? It says so, instead of guessing.</div>
+</div>
+
+<!-- Q interview prep -->
+<div class="l" id="sQ">
+  <div class="cap">Interview prep for every booth,<br><b>and questions to ask the recruiter.</b></div>
+  <div class="card" style="left:72px;width:420px;top:250px;height:330px;padding:28px">
+    <div class="sm" style="display:flex;gap:10px;align-items:center;color:#eef0ee;font-weight:700"><svg class="ic" style="font-size:30px;color:#d8f24a"><use href="#i-bulb"/></svg>Likely to be tested</div>
+    <div id="skills" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px"></div>
+  </div>
+  <div class="card" style="left:72px;width:420px;top:610px;height:330px;padding:28px">
+    <div class="sm" style="display:flex;gap:10px;align-items:center;color:#eef0ee;font-weight:700"><svg class="ic" style="font-size:30px;color:#d8f24a"><use href="#i-chat"/></svg>Ask the recruiter</div>
+    <div id="asks" style="display:grid;gap:18px;margin-top:20px;font-size:27px;line-height:1.3;font-weight:600"></div>
+  </div>
+  <div class="ab" id="flipw" style="left:530px;right:72px;top:250px;height:690px;perspective:1600px">
+    <div id="flip" class="ab" style="inset:0;transform-style:preserve-3d">
+      <div class="card" id="ff" style="inset:0;padding:34px;backface-visibility:hidden"></div>
+      <div class="card" id="fb" style="inset:0;padding:34px;backface-visibility:hidden;transform:rotateY(180deg)"></div>
+    </div>
+  </div>
+  <div class="ab sm" id="qnote" style="left:72px;right:72px;top:970px;font-size:24px">Practice questions are written from the job posting. Questions candidates reported come with their links.</div>
+</div>
+
+<!-- P phone page -->
+<div class="l" id="sP">
+  <div class="cap">Everything in one page on your phone.<br><b>It works offline at the fair.</b></div>
+  <div class="ab" id="phone" style="left:340px;top:226px;width:400px;height:900px;border-radius:56px;background:#000;border:3px solid #3a3e45;box-shadow:0 30px 80px #000c">
+    <div class="ab" style="left:12px;top:12px;right:12px;bottom:12px;border-radius:44px;overflow:hidden;background:#111214">
+      <div class="ab" id="pc" style="left:0;top:0;width:370px;height:1400px"></div>
+    </div>
+  </div>
+  <div id="callouts"></div>
 </div>
 
 <!-- 7 end -->
@@ -166,7 +222,7 @@ body{display:grid;place-items:center;font-family:"Segoe UI Variable Display","Se
   <path d="M2 2v22l6-6 4 9 4-2-4-9h8z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
 </div>
 
-<div id="ui"><button id="pp">Pause</button><button id="mute" class="ghost">Sound on</button><input id="scrub" type="range" min="0" max="36" step="0.01" value="0" aria-label="Position in demo"><span id="tm">0.0 s</span></div>
+<div id="ui"><button id="pp">Pause</button><button id="mute" class="ghost">Sound on</button><input id="scrub" type="range" min="0" max="60" step="0.01" value="0" aria-label="Position in demo"><span id="tm">0.0 s</span></div>
 <div id="start"><button id="go"><svg class="ic" style="font-size:24px"><use href="#i-play"/></svg>Play with sound</button></div>
 <audio id="aud" src="boothwise-sound.mp3" preload="auto"></audio>
 
@@ -174,7 +230,7 @@ body{display:grid;place-items:center;font-family:"Segoe UI Variable Display","Se
 {
 const NAMES=__NAMES__;
 const PICK=["CIB","Nahdet Misr","Al Baraka Bank","Misr Life Insurance","Digital Hub","Vodafone","Egypt Trust","GB Corp"];
-const T=36, $=id=>document.getElementById(id);
+const T=60, $=id=>document.getElementById(id);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
 const ease=x=>1-Math.pow(1-x,3), inout=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
 const lerp=(a,b,p)=>a+(b-a)*p;
@@ -197,22 +253,78 @@ $("route").innerHTML=PICK.slice(0,6).map((n,i)=>`<div class="ab" style="left:72p
 $("conf").innerHTML=Array.from({length:70},(_,i)=>`<i class="ab" style="width:${10+i%3*6}px;height:${16+i%4*4}px;border-radius:3px;background:${["#d8f24a","#fff","#b9c0ff"][i%3]};left:0;top:0"></i>`).join("");
 const CMD="/boothwise amchamcdc.odoo.com/event/career-expo-2026-75/exhibitors";
 const SAY="“I saw CIB is hiring an AI solution architect for LLM, RAG and agents, so you're building a real AI team. Who should I speak to?”";
+const SRC=[["bld","Careers pages"],["link","Job boards"],["flag","Fair pages"],["search","Job sites"]];
+$("srcs").innerHTML=SRC.map(([i,n])=>`<span class="chip" style="background:#262c66;color:#b9c0ff;font-size:22px">${icon(i)}${n}</span>`).join("");
+const ELC={yes:["You qualify","#15372a","#86dba8","check"],stretch:["A stretch","#3b2e14","#f0c777","alert"],no:["Not for you yet","#432422","#f5a69e","alert"],unclear:["Level not stated","#ffffff1a","#a3a9ad","help"]};
+const ROLES=[["Senior AI","Nahdet Misr","Target role","stretch"],["Data Science & Analytics: 0-1 Years","Misr Life Insurance","Related role","yes"],
+ ["IT (0 - 4 Years)","Al Baraka Bank","Related role","yes"],["Data Engineer","Nahdet Misr","Related role","unclear"],["Principal AI Engineer","CIB","Target role","no"]];
+$("roles").innerHTML=ROLES.map(([t,c,k,e])=>`<div class="job"><div><div class="n">${esc(t)}</div><div class="c">${icon("bld")}${esc(c)} &middot; ${k}</div></div><span class="chip" style="background:${ELC[e][1]};color:${ELC[e][2]};font-size:24px">${icon(ELC[e][3])}${ELC[e][0]}</span></div>`).join("");
+const FACTS=[["bld","What it does","Leading private-sector bank, founded in 1975.","amchamcdc.odoo.com"],
+ ["spark","AI work","AI Engineering team; hiring for LLMs and RAG.","cibeg.taleo.net"],
+ ["code","Technology","Vector databases, containers, model serving.","cibeg.taleo.net"],
+ ["pin","Location","Tech post based in Smart Village, Giza.","cibeg.taleo.net"],
+ ["user","Hiring process","HR reviews applications, calls a shortlist.","cibeg.taleo.net"],
+ ["help","Culture","Nothing reliable found",""]];
+$("facts").innerHTML=FACTS.map(([i,l,x,h])=>`<div style="display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:12px 0;border-top:1px solid #30343a;${h?"":"opacity:.75"}">
+ <span style="width:52px;height:52px;border-radius:50%;background:#262c66;color:#b9c0ff;display:grid;place-items:center;font-size:28px">${icon(i)}</span>
+ <div><div class="sm" style="font-size:21px">${l}</div><div style="font-size:25px;line-height:1.25;font-weight:600;${h?"":"color:#a3a9ad;font-style:italic"}">${esc(x)}</div></div>
+ ${h?`<span class="chip" style="background:#ffffff14;color:#d8f24a;font-size:19px;padding:6px 14px">${icon("link")}${h}</span>`:"<span></span>"}</div>`).join("");
+const SKILLS=["RAG and grounding","AI governance and audit","SQL and data modelling","API design"];
+$("skills").innerHTML=SKILLS.map(x=>`<span class="chip" style="background:#d8f24a;color:#15171a;font-size:23px">${x}</span>`).join("");
+const ASKS=["“Which AI use case is in production today?”","“Does the AI team take graduates?”"];
+$("asks").innerHTML=ASKS.map(x=>`<div>${x}</div>`).join("");
+const Q=[["HR practice","#262c66","#b9c0ff","Why a bank, not a startup?","Regulated settings need AI that is checked. Show that your projects are built that way."],
+ ["Technical practice","#d8f24a","#15172a","How would you stop a customer chatbot from inventing a fee?","Retrieve from approved text, require quotes, refuse when unsupported, log everything."],
+ ["Technical practice","#d8f24a","#15172a","Write SQL for each customer's three largest transactions.","ROW_NUMBER() OVER (PARTITION BY customer ORDER BY amount DESC)"]];
+const face=q=>`<span class="chip" style="background:${q[1]};color:${q[2]};font-size:22px">${icon("briefcase")}${q[0]}</span>
+ <div style="font-size:42px;font-weight:800;line-height:1.15;margin-top:34px;letter-spacing:-.02em">${esc(q[3])}</div>
+ <div class="sm" style="margin-top:40px;display:flex;gap:10px;align-items:center"><svg class="ic" style="font-size:28px;color:#d8f24a"><use href="#i-bulb"/></svg>What a good answer covers</div>
+ <div style="font-size:28px;line-height:1.35;margin-top:10px">${esc(q[4])}</div>
+ <div class="sm ab" style="left:34px;bottom:30px;font-size:21px">Written for you from the job posting</div>`;
+$("fb").innerHTML=face(Q[1]);
+const OTHERS=NAMES.filter(n=>!PICK.includes(n)).slice(0,9),QUERY=(OTHERS.find(n=>n.startsWith("Alli"))||OTHERS[0]).slice(0,4);
+const CHK=["Register (free) and find the invitation email","Print 12–15 CVs","Apply to CIB's tech post online first"];
+$("pc").innerHTML=`<div class="ab" style="left:20px;top:22px;display:flex;gap:8px;align-items:center;font-weight:800;font-size:21px"><svg viewBox="0 0 48 48" width="30" height="30"><rect x="6" y="3" width="36" height="42" rx="9" fill="#4552f0"/><rect x="18" y="8" width="12" height="4" rx="2" fill="#111214"/><path d="M15 36V27.5a4 4 0 0 1 4-4h10a4 4 0 0 0 4-4V19" fill="none" stroke="#d8f24a" stroke-width="4" stroke-linecap="round"/></svg>Boothwise</div>
+<div class="ab sm" style="right:20px;top:28px;font-size:15px">1 of 8 visited</div>
+<div class="ab" style="left:12px;width:346px;top:76px;height:220px;border-radius:22px;background:#2836d9;padding:18px 20px">
+ <div style="font-size:27px;font-weight:800;line-height:1.1">AmCham Career Expo 2026</div>
+ <div style="font-size:15px;margin-top:10px;line-height:1.4">Fri 11 Dec, 1–8 PM<br>Sat 12 Dec, 10 AM–7 PM<br>Nile Ritz-Carlton, Cairo</div>
+ <span class="chip" style="background:#d8f24a;color:#15171a;font-size:14px;padding:4px 12px;margin-top:12px">1 open online, confirmed</span></div>
+<div class="ab" style="left:20px;top:312px;font-size:19px;font-weight:800">Your route</div>
+${PICK.slice(0,3).map((n,i)=>`<div class="ab" style="left:20px;right:20px;top:${346+i*40}px;display:flex;gap:12px;align-items:center;font-size:17px;font-weight:700"><span style="width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:${i?"#4552f0":"#d8f24a"};color:${i?"#fff":"#15171a"}">${i+1}</span>${esc(n)}<span style="margin-left:auto">${[78,67,65][i]}</span></div>`).join("")}
+<div class="ab" style="left:20px;top:476px;font-size:19px;font-weight:800">Before you go in</div>
+${CHK.map((x,i)=>`<div class="ab pchk" style="left:16px;right:16px;top:${510+i*52}px;height:52px;display:flex;gap:12px;align-items:center;font-size:16px"><span style="width:26px;height:26px;border-radius:7px;border:2px solid #a3a9ad;display:grid;place-items:center;color:#15171a;flex:none"><svg class="ic" style="stroke-width:3.5;font-size:18px"><use href="#i-tick"/></svg></span><span>${esc(x)}</span></div>`).join("")}
+<div class="ab" style="left:20px;top:690px;font-size:19px;font-weight:800">Other exhibitors</div>
+<div class="ab" id="psearch" style="left:16px;right:16px;top:725px;height:46px;border-radius:12px;background:#1b1d21;border:2px solid transparent;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:16px"><svg class="ic" style="font-size:18px;color:#a3a9ad"><use href="#i-search"/></svg><span id="pq"></span></div>
+<div class="ab" id="plist" style="left:20px;right:20px;top:784px">${OTHERS.map(n=>`<div class="poth" style="display:flex;height:40px;align-items:center;border-top:1px solid #30343a;font-size:16px;font-weight:600">${esc(n)}</div>`).join("")}</div>`;
+const CO=[[60,345,"cal","Event dates and venue"],[770,345,"pin","Your route, in order"],[60,470,"tick","Before-you-go checklist"],[770,470,"check","Ticks save on the phone"],[60,600,"search","Search all 46 exhibitors"],[770,600,"phone","One file, works offline"]];
+const CO_T=[50.4,50.7,51.7,52.6,53.8,54.9];
+$("callouts").innerHTML=CO.map(([x,y,i,t])=>`<div class="ab" style="left:${x}px;top:${y}px;width:250px;background:#1b1d21;border:1px solid #30343a;border-radius:18px;padding:14px 18px;font-size:23px;font-weight:700;line-height:1.2;display:flex;gap:12px;align-items:center"><svg class="ic" style="font-size:30px;color:#d8f24a"><use href="#i-${i}"/></svg>${t}</div>`).join("");
+const srcR=[...$("srcs").children],roleR=[...$("roles").children],factR=[...$("facts").children],skR=[...$("skills").children],askR=[...$("asks").children],
+ chkR=[...document.querySelectorAll(".pchk")],othR=[...document.querySelectorAll(".poth")],coR=[...$("callouts").children];
 const hookT=[...$("hookTiles").children],coT=[...$("coTiles").children],jobR=[...$("jobs").children],routeR=[...$("route").children],confP=[...$("conf").children];
 
 // ---------- cursor path and sound cues (one timeline drives both) ----------
 const CUR=[[4.9,1080,1080],[5.4,520,430],[7.05,520,430],[7.4,190,930],[7.5,190,930],[7.95,420,640],[8.2,420,640],[8.5,955,780],[8.75,955,780],[9.05,1120,1120],
-           [29.4,1120,1080],[30.0,665,760],[30.3,665,760],[30.8,570,760],[31.05,570,760],[31.5,1120,1120]];
-const CLICKS=[5.5,7.5,7.95,8.6,30.15,30.95];
+           [47.3,1120,1080],[47.9,665,760],[48.2,665,760],[48.7,570,760],[48.95,570,760],[49.4,1120,1120],
+           [51.3,1120,1100],[51.9,384,436],[52.05,384,436],[52.4,384,488],[52.55,384,488],[52.9,384,540],[53.1,384,540],[53.75,540,423],[54.0,540,423],[55.0,600,520],[55.5,1120,1120]];
+const CLICKS=[5.5,7.5,7.95,8.6,48.05,48.85,52.0,52.5,53.0,53.9];
 const TYPE0=5.65,TYPE1=7.0,SAY0=28,SAY1=30;
 const CUES=[["boom",1.0],["boom2",2.5],["riser",3.2],["whoosh",4.0],
   ...CLICKS.map(t=>["click",t]),
   ...Array.from({length:CMD.length},(_,i)=>["key",TYPE0+(TYPE1-TYPE0)*i/CMD.length]).filter((_,i)=>i%2===0),
   ["pop",7.95],["pop",8.15],["send",8.62],["whoosh",8.75],
   ...Array.from({length:10},(_,i)=>["tick",9.25+i*.14]),["sparkle",11.65],["whoosh",13.6],
-  ...JOBS.map((j,i)=>[j[6],15+i*.85]),["thud",19.0],["whoosh",20.2],
-  ...[0,1,2].map(i=>["zip",21.2+i*.7]),...Array.from({length:14},(_,i)=>["tick",23.4+i*.11]),["ding",25.05],["whoosh",26.3],
-  ...Array.from({length:6},(_,i)=>["pop",26.9+i*.18]),["ok",30.2],["check",31.0],["whoosh",31.6],["finale",32.05],["sparkle",33.0],["ding",34.1]];
-window.CUES=CUES.map(([k,t])=>({k,t:+t.toFixed(3)}));
+  ...[0,1,2,3].map(i=>["pop",14.25+i*.2]),...[0,1,2,3,4].map(i=>["tick",15+i*.3]),...[0,1,2,3,4].map(i=>[["blip","chime","chime","low","low"][i],15.5+i*.3]),
+  ...Array.from({length:8},(_,i)=>["tick",16.8+i*.12]),["ding",17.8],["whoosh",19.6],
+  ...JOBS.map((j,i)=>[j[6],21+i*.85]),["thud",25.0],["whoosh",26.2],
+  ...[0,1,2,3,4,5].map(i=>["zip",26.9+i*.55]),...[0,1,2,3,4].map(i=>["pop",27.15+i*.55]),["thud",30.4],["whoosh",31.6],
+  ...[0,1,2].map(i=>["zip",32.5+i*.7]),...Array.from({length:14},(_,i)=>["tick",34.7+i*.11]),["ding",36.35],["whoosh",37.6],
+  ...[0,1,2,3].map(i=>["pop",38.4+i*.15]),["blip",39.0],["blip",39.3],["send",40.3],["send",42.2],["whoosh",44.2],
+  ...Array.from({length:6},(_,i)=>["pop",44.8+i*.18]),["ok",48.1],["check",48.9],["whoosh",49.7],
+  ...[0,1,2,3,4,5].map(i=>["pop",CO_T[i]]),["check",52.05],["check",52.55],["check",53.05],["zip",51.0],["zip",53.15],
+  ...[0,1,2,3].map(i=>["key",54.05+i*.15]),["whoosh",55.6],["finale",56.05],["sparkle",57.0],["ding",58.1]];
+window.CUES=[...CUES.map(([k,t])=>({k,t:+t.toFixed(3)})),{k:"_end",t:55.6},{k:"_dur",t:T}];
 
 function at(path,t){if(t<=path[0][0])return path[0].slice(1);for(let i=1;i<path.length;i++){const [t1,x1,y1]=path[i],[t0,x0,y0]=path[i-1];if(t<=t1){const p=inout(seg(t,t0,t1));return[lerp(x0,x1,p),lerp(y0,y1,p)]}}return path[path.length-1].slice(1)}
 const wipe=(el,t,a,b,x,y)=>{const p=seg(t,a,b);el.style.opacity=t>=a?1:0;el.style.clipPath=p>=1?"none":`circle(${(inout(p)*1560).toFixed(1)}px at ${x}px ${y}px)`};
@@ -224,9 +336,10 @@ const pos=el=>{let x=0,y=0;for(let n=el;n&&n.id!=="stage";n=n.offsetParent){x+=n
 let HT,CT;
 function measure(){HT=pos(hookT[17]).concat([hookT[17].offsetWidth,hookT[17].offsetHeight]);CT=coT.map(d=>pos(d).concat([d.offsetWidth,d.offsetHeight]))}
 
-function render(t){
+function render(tt){
   if(!HT)measure();
   const S=[1,2,3,4,5,6,7].map(i=>$("s"+i));
+  {const t=tt;
   // ---- 1 hook 0-4.45
   S[0].style.opacity=t<4.45?1:0;
   const h1=$("h1");h1.style.transform=`scale(${1+.03*seg(t,0,4)})`;
@@ -264,6 +377,18 @@ function render(t){
     else{const fd=ease(cl(fall*1.4-(i%9)*.05));d.style.opacity=f*(1-fd);d.style.transform=`perspective(600px) translateY(${fd*(260+i%5*60)}px) rotate(${fd*(i%2?18:-18)}deg) rotateX(${90*(1-ease(f))}deg)`}});
   const lens=$("lens"),lp=seg(t,9.3,10.9);lens.style.opacity=lp>0&&lp<1?Math.min(1,lp*6,(1-lp)*6):0;
   lens.style.left=(80+760*lp)+"px";lens.style.top=(300+380*Math.abs(Math.sin(lp*Math.PI*1.5)))+"px";
+  }
+  // ---- R open roles 13.6-20.1
+  {const t=tt,L=$("sR"),i=inout(seg(t,13.6,14.1)),o=inout(seg(t,19.6,20.1));
+    L.style.opacity=t>=13.6&&t<20.15?1:0;L.style.transform=`translateX(${1080*(1-i)-1080*o}px)`;
+    srcR.forEach((c,k)=>pop(c,seg(t,14.25+k*.2,14.6+k*.2)));
+    roleR.forEach((r,k)=>{const p=seg(t,15+k*.3,15.45+k*.3);r.style.opacity=p;r.style.transform=`translateX(${(1-ease(p))*160}px)`;
+      pop(r.querySelector(".chip"),seg(t,15.5+k*.3,15.85+k*.3));r.style.background=t>17.9&&Math.floor((t-17.9)/.3)%5===k?"#ffffff0f":"transparent"});
+    const n=Math.round(15*ease(seg(t,16.8,17.8)));
+    $("rcount").innerHTML=icon("link","font-size:40px;color:#d8f24a")+`<span><b style="color:#d8f24a">${n}</b> openings at 8 companies, each with a direct link</span>`;
+    rise($("rcount"),seg(t,16.7,17.1),20);
+  }
+  {const t=tt-6;
   // ---- 4 verify 13.6-20.7
   const in4=inout(seg(t,13.6,14.1)),out4=seg(t,20.2,20.5);
   S[3].style.opacity=t>=13.6&&t<20.75?1-out4:0;S[3].style.transform=`translateX(${1080*(1-in4)}px) scale(${1+.25*ease(out4)})`;
@@ -274,6 +399,15 @@ function render(t){
     c.style.background=done?j[4]:"#ffffff1a";c.style.color=done?j[5]:"#a3a9ad";
     c.style.transform=`scale(${done?1+.18*Math.sin(Math.PI*seg(t,15+i*.85,15.3+i*.85)):1})`});
   const sp=seg(t,19,19.25),st=$("stamp");st.style.opacity=cl(sp*3);st.style.transform=`scale(${lerp(2.2,1,ease(sp))}) rotate(${lerp(-14,-4,ease(sp))}deg)`;
+  }
+  // ---- I company research 26.3-32
+  {const t=tt,L=$("sI"),i=ease(seg(t,26.3,26.75)),o=seg(t,31.6,32.0);
+    L.style.opacity=t>=26.3&&t<32.05?i*(1-o):0;L.style.transform=`scale(${(.85+.15*i)*(1+.1*o)})`;
+    factR.forEach((r,k)=>{const p=seg(t,26.9+k*.55,27.3+k*.55);r.style.opacity=p*(k===5?.75:1);r.style.transform=`translateX(${(1-ease(p))*-60}px)`;
+      const c=r.querySelector(".chip");if(c)pop(c,seg(t,27.15+k*.55,27.45+k*.55))});
+    rise($("honest"),seg(t,30.4,30.8),20);
+  }
+  {const t=tt-11.3;
   // ---- 5 match 20.3-26.9
   const in5=ease(seg(t,20.5,20.95));
   S[4].style.opacity=t>=20.5&&t<26.95?in5:0;S[4].style.transform=`scale(${.85+.15*in5})`;
@@ -285,6 +419,17 @@ function render(t){
   const gp=ease(seg(t,23.4,25));$("score").textContent=Math.round(78*gp);
   $("ringF").setAttribute("stroke-dasharray",`${50*gp} 100`);$("ringH").setAttribute("stroke-dasharray",`0 ${50*gp} ${28*gp} 100`);
   $("fv").textContent=Math.round(50*gp)+" / 60";$("hv").textContent=Math.round(28*gp)+" / 40";
+  }
+  // ---- Q interview prep 37.6-44.7
+  {const t=tt,L=$("sQ"),i=inout(seg(t,37.6,38.1)),o=inout(seg(t,44.2,44.7));
+    L.style.opacity=t>=37.6&&t<44.75?1:0;L.style.transform=`translateY(${1080*(1-i)-1080*o}px)`;
+    skR.forEach((c,k)=>pop(c,seg(t,38.4+k*.15,38.7+k*.15)));
+    askR.forEach((c,k)=>rise(c,seg(t,39+k*.3,39.35+k*.3),20));
+    rise($("flipw"),seg(t,38.5,38.9),40);rise($("qnote"),seg(t,39.4,39.8),20);
+    $("flip").style.transform=`rotateY(${180*inout(seg(t,40.3,40.8))+180*inout(seg(t,42.2,42.7))}deg)`;
+    const fq=t<41?0:2,ff=$("ff");if(ff.dataset.q!==String(fq)){ff.dataset.q=fq;ff.innerHTML=face(Q[fq])}
+  }
+  {const t=tt-17.9;
   // ---- 6 route 26.3-31.9
   if(t>=26.3&&t<32.2)wipe(S[5],t,26.3,26.85,172,900);else S[5].style.opacity=0;
   $("rline").style.height=420*ease(seg(t,26.8,28))+"px";
@@ -296,6 +441,20 @@ function render(t){
   const vis=t>=30.95;$("boxtick").style.opacity=vis?1:0;$("box").style.background=vis?"#d8f24a":"transparent";$("box").style.borderColor=vis?"#d8f24a":"#a3a9ad";
   $("box").style.transform=`scale(${vis?1+.25*Math.sin(Math.PI*seg(t,30.95,31.2)):1})`;
   $("vc").textContent=(vis?1:0)+" of 8 visited";$("vbar").style.width=12.5*ease(seg(t,30.95,31.4))+"%";
+  }
+  // ---- P phone page 49.7-55.6
+  {const t=tt,L=$("sP"),i=inout(seg(t,49.7,50.2));
+    L.style.opacity=t>=49.7&&t<56.2?1:0;L.style.transform=`translateX(${1080*(1-i)}px)`;
+    $("phone").style.transform=`translateY(${(1-ease(seg(t,49.9,50.5)))*140}px)`;
+    $("pc").style.transform=`translateY(${-(330*inout(seg(t,51,51.6))+230*inout(seg(t,53.15,53.75)))}px)`;
+    chkR.forEach((c,k)=>{const on=t>=[52,52.5,53][k],b=c.firstChild;b.style.background=on?"#d8f24a":"transparent";b.style.borderColor=on?"#d8f24a":"#a3a9ad";
+      b.firstChild.style.opacity=on?1:0;c.lastChild.style.textDecoration=on?"line-through":"none";c.lastChild.style.color=on?"#a3a9ad":"#eef0ee"});
+    const q=QUERY.slice(0,Math.round(QUERY.length*seg(t,54.05,54.6)));$("pq").textContent=q||"Find a company";$("pq").style.color=q?"#eef0ee":"#a3a9ad";
+    $("psearch").style.borderColor=t>=53.9?"#d8f24a":"transparent";
+    othR.forEach(r=>r.style.display=!q||r.textContent.toLowerCase().includes(q.toLowerCase())?"flex":"none");
+    coR.forEach((c,k)=>pop(c,seg(t,CO_T[k],CO_T[k]+.35)));
+  }
+  {const t=tt-24;
   // ---- 7 end 31.6-36
   if(t>=31.6)wipe(S[6],t,31.6,32.1,570,760);else S[6].style.opacity=0;
   $("lp").style.strokeDashoffset=1-ease(seg(t,32.1,33));
@@ -304,12 +463,15 @@ function render(t){
   const ring=(t*1.1)%1;$("cta").style.boxShadow=t>34?`0 0 0 ${ring*26}px rgba(216,242,74,${(1-ring)*.55})`:"none";
   const ct=t-33;confP.forEach((c,i)=>{if(ct<0||ct>2.6){c.style.opacity=0;return}const a=-Math.PI/2+(((i*137)%100)/100-.5)*2.6,v=700+(i*53)%600;
     const x=540+Math.cos(a)*v*ct,y=300+Math.sin(a)*v*ct+700*ct*ct;c.style.opacity=1-seg(ct,1.8,2.6);c.style.transform=`translate(${x}px,${y}px) rotate(${(i*47+ct*600*(i%2?1:-1))%360}deg)`});
+  }
+  {const t=tt;
   // ---- cursor and click ripple
-  const cur=$("cursor"),on=(t>4.9&&t<9.05)||(t>29.4&&t<31.5),[cx,cy]=at(CUR,t);
+  const cur=$("cursor"),on=(t>4.9&&t<9.05)||(t>47.3&&t<49.4)||(t>51.3&&t<55.5),[cx,cy]=at(CUR,t);
   cur.style.opacity=on?1:0;const down=CLICKS.some(c=>t>=c&&t<c+.12)||(t>=7.5&&t<7.95);
   cur.style.transform=`translate(${cx}px,${cy}px) scale(${down?.85:1})`;
   const rp=$("ripple"),lc=CLICKS.filter(c=>t>=c&&t<c+.45).pop();
   if(lc!==undefined){const q=seg(t,lc,lc+.45),[rx,ry]=at(CUR,lc);rp.style.opacity=1-q;rp.style.transform=`translate(${rx-10}px,${ry-10}px) scale(${1+q*4})`}else rp.style.opacity=0;
+  }
 }
 window.render=render;
 
