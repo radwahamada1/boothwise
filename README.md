@@ -2,7 +2,7 @@
 
 <h1 align="center">Boothwise</h1>
 
-<p align="center"><b>A free job fair planner for Claude.</b><br>
+<p align="center"><b>A free job fair planner for any AI agent.</b><br>
 Give it a job fair's link and your CV. It tells you which booths to visit, which jobs are really open, and what to say at each one.</p>
 
 <p align="center">
@@ -42,7 +42,7 @@ These frames are from the demo video. The demo uses real exhibitor names from th
 | | |
 |---|---|
 | <img src="docs/screenshots/01-hook.png" width="400" alt="46 companies, only 1 confirmed job open to a fresh grad"> | <img src="docs/screenshots/02-paste-link.png" width="400" alt="Pasting the fair link and dropping in a CV"> |
-| **The question.** 46 exhibitors, and only one confirmed job a fresh graduate could apply for. | **Start.** Paste the fair's link into Claude and add your CV. |
+| **The question.** 46 exhibitors, and only one confirmed job a fresh graduate could apply for. | **Start.** Paste the fair's link into your AI agent and add your CV. |
 | <img src="docs/screenshots/03-pick-companies.png" width="400" alt="The 8 companies that fit best"> | <img src="docs/screenshots/04-verify-jobs.png" width="400" alt="Job checks with statuses"> |
 | **Shortlist.** It reads every exhibitor page and picks the ones that fit you. | **Verification.** Each job gets a status from the script: confirmed, listed for this fair, or not verified. |
 | <img src="docs/screenshots/05-cv-match.png" width="400" alt="CV lines matched to requirements"> | <img src="docs/screenshots/06-route.png" width="400" alt="Route and opening line"> |
@@ -50,46 +50,71 @@ These frames are from the demo video. The demo uses real exhibitor names from th
 
 ## Install
 
-Boothwise is a skill for [Claude Code](https://claude.com/claude-code). You need:
+Boothwise is an [Agent Skill](https://agentskills.io): a folder with a `SKILL.md` file of instructions and a few Python scripts. Any AI agent that can run shell commands and read the web can use it.
 
-- Claude Code (CLI, desktop app or IDE extension)
+You need:
+
+- An AI agent with a shell and web access (see the table below)
 - Python 3.10 or later
 - `pypdf`, only if your CV is a PDF (a `.txt` or `.md` CV works without it)
 
-macOS or Linux:
+### Quick install
 
 ```bash
 git clone https://github.com/radwahamada1/boothwise
-mkdir -p ~/.claude/skills
-cp -r boothwise/skills/boothwise ~/.claude/skills/
-pip install pypdf
+cd boothwise
+python3 install.py
 ```
 
-Windows (PowerShell):
+On Windows, use `py install.py`. By default this installs for Claude Code and into the shared `~/.agents/skills` folder, which Codex, Gemini CLI, GitHub Copilot and other agents read. To pick agents:
 
-```powershell
-git clone https://github.com/radwahamada1/boothwise
-New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse boothwise\skills\boothwise "$HOME\.claude\skills\"
-py -m pip install pypdf
+```bash
+python3 install.py --agent codex gemini cursor   # or: --agent all
+python3 install.py --project path/to/your/project
+python3 install.py --list                        # show where each agent looks
 ```
 
-Restart Claude Code and the `/boothwise` command is available.
+Run it again at any time to update. Then restart your agent.
+
+### Supported agents
+
+| Agent | How it finds Boothwise | Start it with |
+|---|---|---|
+| Claude Code | `~/.claude/skills/boothwise` | `/boothwise <fair link>` |
+| OpenAI Codex CLI | `~/.agents/skills/boothwise` (older versions: `~/.codex/skills`) | `$boothwise` or just ask |
+| Gemini CLI | `~/.agents/skills/boothwise` or `~/.gemini/skills/boothwise` | Just ask |
+| GitHub Copilot (VS Code, CLI) | `~/.copilot/skills`, or `.agents/skills` in a project | Just ask |
+| Cursor | `~/.cursor/skills`, or `.agents/skills` in a project | Just ask |
+| Any other agent with a shell | Open this repository; it reads [`AGENTS.md`](AGENTS.md) | "Follow skills/boothwise/SKILL.md to plan my visit to ..." |
+
+Skill folders change between agent versions. If yours does not pick Boothwise up, check its documentation for where it reads skills, or point it at `skills/boothwise/SKILL.md` directly.
+
+**Agents without a shell** (chat-only assistants) cannot run the verification script, so they cannot use Boothwise as designed. That is on purpose: without the script, nothing stops the AI from calling a job open.
+
+### Manual install
+
+Copy the `skills/boothwise` folder into your agent's skills folder:
+
+```bash
+mkdir -p ~/.agents/skills && cp -r skills/boothwise ~/.agents/skills/
+```
 
 ## How to use it
+
+Ask your agent in plain words:
+
+```
+Plan my visit to https://example.com/career-fair-2026/exhibitors.
+I'm looking for AI engineer roles. My CV is ~/Documents/cv.pdf
+```
+
+In Claude Code you can also type the command:
 
 ```
 /boothwise <fair link> [target role] [CV file]
 ```
 
-Examples:
-
-```
-/boothwise https://example.com/career-fair-2026/exhibitors "AI engineer" ~/Documents/cv.pdf
-/boothwise https://example.com/job-fair "data analyst, graduate"
-```
-
-You can also just describe it: "Here is the exhibitor list for Saturday's career fair, which booths should I visit?" and paste the list.
+You can paste an exhibitor list instead of a link: "Here is the list for Saturday's career fair, which booths should I visit?"
 
 If you leave out the CV, Boothwise uses the one from your last run, or asks for it. A LinkedIn profile cannot be read by link: export it with "Save to PDF" and pass that file.
 
@@ -132,7 +157,7 @@ fair link --> read every exhibitor --> shortlist --> research --> verify --> che
                 (script + browser)     (AI)          (AI, web)    (script)   (script)   (script)
 ```
 
-The rule throughout: **the AI proposes, the code decides.** Steps that need judgement (who fits, what to say) are done by Claude. Steps where a mistake would mislead you are done by `scripts/jobfair.py`, which uses only the Python standard library.
+The rule throughout: **the AI proposes, the code decides.** Steps that need judgement (who fits, what to say) are done by the AI agent. Steps where a mistake would mislead you are done by `scripts/jobfair.py`, which uses only the Python standard library.
 
 ### Job statuses
 
@@ -200,8 +225,8 @@ jobfair.py report <folder>                                            check, sco
 
 ```
 boothwise/
-|-- skills/boothwise/          the skill: copy this folder into ~/.claude/skills/
-|   |-- SKILL.md               instructions Claude follows
+|-- skills/boothwise/          the skill (an Agent Skills folder)
+|   |-- SKILL.md               instructions the agent follows
 |   |-- references/
 |   |   |-- format.md          the run.json format
 |   |   `-- research.md        how to research each company
@@ -210,6 +235,8 @@ boothwise/
 |       `-- report.py          builds the report page
 |-- demo/                      video, interactive demo and their sources
 |-- docs/                      screenshots and preview
+|-- AGENTS.md                  instructions for agents that open this repository
+|-- install.py                 installer for Claude Code, Codex, Gemini CLI, Copilot, Cursor
 |-- logo.svg
 `-- LICENSE
 ```

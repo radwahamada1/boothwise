@@ -216,7 +216,7 @@ def cv_text(path):
         try:
             import pypdf
         except ImportError:
-            raise Fail("pypdf is not installed for this Python. Try `py -3.12`, or read the CV yourself and pass a .txt.")
+            raise Fail("pypdf is not installed for this Python. Install it (pip install pypdf), or read the CV yourself and pass a .txt.")
         text = "\n".join(p.extract_text() or "" for p in pypdf.PdfReader(str(path)).pages)
     elif ext == ".docx":
         xml = zipfile.ZipFile(path).read("word/document.xml").decode("utf-8")
@@ -250,7 +250,7 @@ def cmd_page(a):
     code, final, text = fetch(a.url)
     print(f"HTTP {code}  {final}")
     if code != 200:
-        print("Page not readable this way. Use the built-in browser, or ask the user for the list.")
+        print("Page not readable this way. Read it in a browser, or ask the user for the list.")
         return
     p = parse(text, final)
     print(f"TITLE: {' '.join(p.title.split())}")
@@ -463,10 +463,10 @@ def cmd_verify(a):
             if status == "unverified" and f.is_file():
                 page = "".join(f"<p>{html.escape(x)}</p>" for x in f.read_text(encoding="utf-8", errors="replace").splitlines())
                 s2, w2 = judge(c, o["title"], 200, o["url"], page)
-                # Claude saved this text, so it can never count as confirmed.
+                # The agent saved this text, so it can never count as confirmed.
                 if s2 != "unverified":
                     status = "seen" if s2 == "confirmed" else s2
-                    why = "Claude read the page in the browser; the script could not check it"
+                    why = "the AI agent read the page in a browser; the script could not check it"
             receipts[k] = {"status": status, "how": why, "checked": now()}
             print(f"{status:<11} {c['name']}: {o['title']} ({why})")
     save(d / "receipts.json", receipts)

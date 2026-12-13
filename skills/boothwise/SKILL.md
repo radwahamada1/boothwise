@@ -2,6 +2,11 @@
 name: boothwise
 description: Turn a job fair, career fair or recruitment event link into a personal visit plan - which companies to see, which roles are really open, what to say to recruiters, and how to prepare for interviews. Use when the user shares a link or exhibitor list for a job fair, career day, hiring event or employment fair (ملتقى توظيف, معرض توظيف), or asks which companies to visit or how to prepare for one.
 argument-hint: <event link> [target role] [CV file]
+license: MIT
+compatibility: Any agent that can run shell commands and read the web. Needs Python 3.10+; pypdf for PDF CVs. A browser tool helps with pages that need JavaScript.
+metadata:
+  version: "1.2.0"
+  homepage: https://github.com/radwahamada1/boothwise
 ---
 
 # Boothwise
@@ -21,7 +26,9 @@ Produce a visit plan the user can rely on while standing in front of a recruiter
 
 Event link (or a pasted company list), target role, CV. If the user named no CV, use the one from their last run or memory, else ask. Don't open other people's CVs. Ask about nothing else. A LinkedIn profile usually can't be read by link: ask for its PDF export ("Save to PDF").
 
-`S` below is `scripts/jobfair.py` in this skill's folder. On Windows use `py -3.12 S`.
+`S` below is `scripts/jobfair.py` in this skill's folder, run with Python 3.10 or later: `python3 S` (on Windows `py S`).
+
+**Tools.** You need a shell, web search and a way to read pages. Where this says "browser", use whatever browser tool you have; if you have none, ask the user to paste the page's text or a screenshot. Where it says "show the user", use your file-sharing tool if you have one, else give the file's full path.
 
 ## 1. Start
 
@@ -34,7 +41,7 @@ If the folder exists, resume it: `run.json` is saved after each company, so only
 
 ## 2. Find every company
 
-Run `S page <link>`, and follow its links to the exhibitor, partner or sponsor pages, all pages and days. Don't rely on WebFetch here: it summarizes and drops names. If the script warns about JavaScript, or you get suspiciously few names, read the page in the built-in browser and scroll to the end. Logos without names: look at a screenshot.
+Run `S page <link>`, and follow its links to the exhibitor, partner or sponsor pages, all pages and days. Don't rely on a fetch tool that summarizes pages: it drops names. If the script warns about JavaScript, or you get suspiciously few names, read the page in a browser and scroll to the end. Logos without names: look at a screenshot.
 
 Organisers, media partners and past-year exhibitors are not recruiters: check the year. Set `listed_total` and `list_complete` honestly. If no list exists, say so and ask the user for one. Never guess who attends.
 
@@ -59,9 +66,9 @@ S verify <folder>
 S check <folder>
 S report <folder>
 ```
-Fix what `check` reports by correcting the data, never by weakening it: drop a claim you can't source. If an opening you saw comes back unverified, read its page in the built-in browser and save the page's text exactly as read (never retyped or shortened) to `evidence/<name>.txt`, set `evidence_file`, and verify again. It becomes "seen in browser", never "confirmed": present it that way.
+Fix what `check` reports by correcting the data, never by weakening it: drop a claim you can't source. If an opening you saw comes back unverified, read its page in a browser and save the page's text exactly as read (never retyped or shortened) to `evidence/<name>.txt`, set `evidence_file`, and verify again. It becomes "seen in browser", never "confirmed": present it that way.
 
-Show `report.html` with SendUserFile. Offer to publish it as a private page so they can open it on their phone at the fair; it contains CV details, so wait for a yes.
+Show the user `report.html`. It is one self-contained file, so they can copy it to their phone and open it offline at the fair. If you can publish private pages, offer to; it contains CV details, so wait for a yes and never make it public.
 
 ## 6. Answer
 
