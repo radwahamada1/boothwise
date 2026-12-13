@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boothwise demo</title>
+<style>
+/* VOICE: quick, confident, honest. IDEA: a visitor badge and a route across the fair floor.
+   PICTURE: 46 booth tiles narrowing to 8, a live chat, job checks, a route. COLOUR: badge blue, lime marker, night floor.
+   TYPE: Segoe UI Variable Display, heavy. LAYOUT: one fixed 1080 square stage, scaled to fit; a cursor drives it. */
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0b0c0e;overflow:hidden}
+body{display:grid;place-items:center;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;color:#fff}
+#stage{width:1080px;height:1080px;position:relative;overflow:hidden;background:#111214;transform-origin:center;flex:none}
+.l{position:absolute;inset:0;opacity:0;background:#111214}
+.blue{background:#2836d9}
+.ab{position:absolute}
+.cap{position:absolute;left:72px;right:72px;top:64px;font-size:46px;font-weight:700;line-height:1.12;letter-spacing:-.02em}
+.cap b{color:#d8f24a;font-weight:700}
+.hook{position:absolute;left:72px;right:72px;font-weight:800;letter-spacing:-.035em;line-height:1;transform-origin:left center}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tiles{position:absolute;display:grid;gap:12px}
+.t{border-radius:14px;background:#ffffff1f;font-size:17px;font-weight:600;padding:10px;line-height:1.15;color:#ffffffd0;overflow:hidden;transform-origin:top left;display:flex;flex-direction:column;gap:8px}
+.t .ic{font-size:22px;opacity:.7}
+.t.on{background:#d8f24a;color:#15171a}
+.card{position:absolute;background:#1b1d21;border:1px solid #30343a;border-radius:28px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:8px 20px;font-size:26px;font-weight:700;white-space:nowrap}
+.job{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:20px 30px;border-bottom:1px solid #30343a;height:100px}
+.job .n{font-size:29px;font-weight:700;line-height:1.15}.job .c{font-size:22px;color:#a3a9ad;margin-top:4px;font-weight:500;display:flex;gap:8px;align-items:center}
+.num{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#4552f0;font-size:30px;font-weight:800;flex:none}
+.sm{font-size:24px;color:#a3a9ad;font-weight:500}
+.btn{position:absolute;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;font-weight:700}
+#ui{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#000b;padding:8px 14px;border-radius:99px;font:16px system-ui;z-index:9}
+#ui button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#d8f24a;color:#111;cursor:pointer}
+#ui button.ghost{background:#ffffff22;color:#fff}
+#ui input{width:min(42vw,380px);accent-color:#d8f24a}
+#start{position:fixed;inset:0;display:grid;place-items:center;background:#000a;z-index:10}
+#start button{font:700 22px system-ui;min-height:64px;padding:0 34px;border-radius:99px;border:0;background:#d8f24a;color:#111;cursor:pointer;display:flex;gap:12px;align-items:center}
+.rec #ui,.rec #start{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14 21l-4-7-7-4z"/></symbol>
+<symbol id="i-bld" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8 12.5 3 3 5-6.5"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-tick" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div id="stage">
+
+<!-- 1 hook -->
+<div class="l blue" id="s1" style="opacity:1">
+  <div id="s1in" class="ab" style="inset:0">
+    <div class="tiles" id="hookTiles" style="left:72px;right:72px;bottom:72px;top:560px;grid-template-columns:repeat(12,1fr);gap:10px"></div>
+    <div class="hook" id="h1" style="top:96px;font-size:104px">46 companies.</div>
+    <div class="hook" id="h2" style="top:222px;font-size:80px;color:#d8f24a">Only 1 confirmed job open to a fresh grad.</div>
+    <div class="hook" id="h3" style="top:440px;font-size:46px;font-weight:700;letter-spacing:-.02em">So which booths get your CV?</div>
+  </div>
+</div>
+<div id="zoom" class="ab" style="background:#d8f24a;opacity:0;border-radius:10px"></div>
+
+<!-- 2 paste link -->
+<div class="l" id="s2">
+  <div id="s2in" class="ab" style="inset:0">
+  <div class="cap">Paste the fair's link.<br><b>Drop in your CV.</b></div>
+  <div class="card" style="left:72px;width:936px;top:290px;height:500px">
+    <div class="ab sm" style="left:40px;top:30px;display:flex;gap:12px;align-items:center;color:#eef0ee"><svg class="ic" style="font-size:30px;color:#d8f24a"><use href="#i-chat"/></svg>Claude</div>
+    <div class="ab" id="field" style="left:40px;right:40px;top:90px;height:200px;border-radius:18px;border:2px solid #30343a;background:#111214"></div>
+    <div class="ab" id="typed" style="left:70px;right:70px;top:114px;font-family:Consolas,'Cascadia Mono',monospace;font-size:34px;line-height:1.45;overflow-wrap:anywhere"></div>
+    <div class="ab" id="drop" style="left:40px;width:600px;top:310px;height:76px;border:3px dashed #d8f24a;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:26px;color:#d8f24a;font-weight:700;opacity:0"><svg class="ic" style="font-size:30px"><use href="#i-file"/></svg>Drop your CV here</div>
+    <div class="ab" style="left:40px;top:404px;display:flex;gap:14px">
+      <span class="chip" id="cvchip" style="background:#262c66;color:#b9c0ff;opacity:0"><svg class="ic"><use href="#i-file"/></svg>demo-cv.pdf</span>
+      <span class="chip" id="rolechip" style="background:#262c66;color:#b9c0ff;opacity:0"><svg class="ic"><use href="#i-user"/></svg>AI engineer, graduate</span>
+    </div>
+    <div class="btn" id="send" style="left:812px;top:394px;width:88px;height:88px;background:#d8f24a;color:#15171a;font-size:40px"><svg class="ic"><use href="#i-send"/></svg></div>
+  </div>
+  </div>
+  <div class="ab" id="pdf" style="left:120px;top:860px;width:120px;height:150px;border-radius:14px;background:#fff;color:#2836d9;display:grid;place-items:center;font-size:60px;opacity:0;box-shadow:0 14px 30px #0008">
+    <svg class="ic"><use href="#i-file"/></svg><span class="ab" style="bottom:10px;font:700 18px system-ui;color:#15171a">CV.pdf</span>
+  </div>
+</div>
+
+<!-- 3 companies -->
+<div class="l" id="s3">
+  <div class="cap" id="c3"></div>
+  <div class="tiles" id="coTiles" style="left:72px;right:72px;top:260px;bottom:72px;grid-template-columns:repeat(8,1fr)"></div>
+  <svg class="ic ab" id="lens" style="font-size:150px;color:#d8f24a;stroke-width:2.4;opacity:0;filter:drop-shadow(0 8px 20px #0009)"><use href="#i-search"/></svg>
+</div>
+
+<!-- 4 verify -->
+<div class="l" id="s4">
+  <div class="cap">Code checks every job.<br><b>The AI can't call a job open.</b></div>
+  <div class="card" id="jobs" style="left:72px;right:72px;top:250px;overflow:hidden"></div>
+  <div class="ab" id="stamp" style="left:250px;top:806px;width:580px;height:150px;border:6px solid #d8f24a;border-radius:24px;color:#d8f24a;display:flex;align-items:center;justify-content:center;gap:20px;font-size:40px;font-weight:800;opacity:0;transform-origin:center">
+    <svg class="ic" style="font-size:72px"><use href="#i-shield"/></svg>Checked, not guessed</div>
+</div>
+
+<!-- 5 cv match -->
+<div class="l" id="s5">
+  <div class="cap">Every match quotes your CV,<br><b>word for word.</b></div>
+  <div class="card" style="left:72px;width:430px;top:270px;height:470px;padding:30px">
+    <div class="sm" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="font-size:28px"><use href="#i-file"/></svg>Demo CV</div>
+    <div id="cvl" style="margin-top:22px;font-size:26px;line-height:1.3;display:grid;gap:26px"></div>
+  </div>
+  <div class="card" style="right:72px;width:430px;top:270px;height:470px;padding:30px">
+    <div class="sm" style="display:flex;gap:10px;align-items:center"><svg class="ic" style="font-size:28px"><use href="#i-bld"/></svg>CIB is asking for</div>
+    <div id="req" style="margin-top:22px;font-size:26px;line-height:1.3;display:grid;gap:26px"></div>
+  </div>
+  <svg id="wires" width="1080" height="1080" class="ab" style="inset:0;pointer-events:none"></svg>
+  <svg class="ab" width="220" height="220" style="left:62px;top:790px" viewBox="0 0 220 220">
+    <circle cx="110" cy="110" r="88" fill="none" stroke="#ffffff1c" stroke-width="18"/>
+    <circle id="ringF" cx="110" cy="110" r="88" fill="none" stroke="#4552f0" stroke-width="18" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 110 110)"/>
+    <circle id="ringH" cx="110" cy="110" r="88" fill="none" stroke="#d8f24a" stroke-width="18" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 110 110)"/>
+    <text id="score" x="110" y="128" text-anchor="middle" fill="#fff" font-size="64" font-weight="800">0</text>
+  </svg>
+  <div class="ab" style="left:320px;right:72px;top:830px;display:grid;gap:18px;font-size:28px;font-weight:700">
+    <div style="display:flex;align-items:center;gap:14px"><i style="width:18px;height:18px;border-radius:5px;background:#4552f0"></i>Fit with your CV <span id="fv" style="margin-left:auto;color:#a3a9ad">0 / 60</span></div>
+    <div style="display:flex;align-items:center;gap:14px"><i style="width:18px;height:18px;border-radius:5px;background:#d8f24a"></i>Jobs it could check <span id="hv" style="margin-left:auto;color:#a3a9ad">0 / 40</span></div>
+  </div>
+</div>
+
+<!-- 6 route -->
+<div class="l" id="s6">
+  <div class="cap">Your route,<br><b>and what to say at each booth.</b></div>
+  <div class="ab" id="rline" style="left:101px;width:6px;top:332px;height:0;background:#d8f24a;border-radius:3px"></div>
+  <div id="route"></div>
+  <div class="card" id="bubble" style="left:520px;right:72px;top:290px;height:360px;padding:30px 34px;background:#d8f24a;color:#15171a;border:0">
+    <div style="font-size:24px;font-weight:700;opacity:.75;display:flex;gap:10px;align-items:center"><svg class="ic" style="font-size:28px"><use href="#i-chat"/></svg>Open with</div>
+    <div id="say" style="font-size:29px;line-height:1.3;font-weight:600;margin-top:12px"></div>
+    <div class="btn" id="copy" style="left:34px;bottom:26px;height:56px;padding:0 24px;background:#15171a;color:#d8f24a;font-size:22px"><svg class="ic" style="font-size:24px"><use href="#i-copy"/></svg><span>Copy</span></div>
+  </div>
+  <div class="card" style="left:520px;right:72px;top:684px;height:150px;padding:26px 30px">
+    <div style="display:flex;align-items:center;gap:18px;font-size:30px;font-weight:700">
+      <span id="box" style="width:48px;height:48px;border-radius:12px;border:3px solid #a3a9ad;display:grid;place-items:center;color:#15171a;font-size:34px"><svg class="ic" style="stroke-width:3;opacity:0" id="boxtick"><use href="#i-tick"/></svg></span>
+      Visited CIB <span id="vc" class="sm" style="margin-left:auto">0 of 8 visited</span></div>
+    <div style="height:12px;border-radius:6px;background:#ffffff1c;margin-top:22px;overflow:hidden"><i id="vbar" style="display:block;height:100%;width:0;background:#d8f24a"></i></div>
+  </div>
+  <div class="sm ab" style="left:520px;right:72px;top:860px;font-size:23px">Plus interview questions, company facts with sources, and a checklist that works on your phone.</div>
+</div>
+
+<!-- 7 end -->
+<div class="l blue" id="s7">
+  <div id="conf"></div>
+  <svg id="logo" viewBox="0 0 48 48" class="ab" style="left:390px;top:140px;width:300px;height:300px">
+    <rect x="6" y="3" width="36" height="42" rx="9" fill="#fff" fill-opacity=".14"/><rect x="18" y="8" width="12" height="4" rx="2" fill="#2836d9"/>
+    <path id="lp" d="M15 36V27.5a4 4 0 0 1 4-4h10a4 4 0 0 0 4-4V19" fill="none" stroke="#d8f24a" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle id="d1" cx="15" cy="36" r="4" fill="#d8f24a" style="transform-box:fill-box;transform-origin:center"/><circle id="d2" cx="33" cy="19" r="4.5" fill="#d8f24a" style="transform-box:fill-box;transform-origin:center"/>
+  </svg>
+  <div id="e1" class="ab" style="left:0;right:0;top:480px;text-align:center;font-size:112px;font-weight:800;letter-spacing:-.04em">Boothwise</div>
+  <div id="e2" class="ab" style="left:0;right:0;top:630px;text-align:center;font-size:40px;font-weight:600">A free job fair planner for Claude</div>
+  <div id="e3" class="ab" style="left:0;right:0;top:760px;text-align:center"><span id="cta" class="chip" style="background:#d8f24a;color:#15171a;font-size:36px;padding:14px 34px;font-family:Consolas,monospace">/boothwise &lt;fair link&gt;</span></div>
+  <div id="e4" class="ab" style="left:0;right:0;top:890px;text-align:center;font-size:30px;font-weight:600;opacity:.85">Get it on Agensi</div>
+</div>
+
+<div id="wipe" class="ab" style="inset:0;pointer-events:none"></div>
+<div id="ripple" class="ab" style="width:20px;height:20px;border-radius:50%;border:4px solid #d8f24a;opacity:0;pointer-events:none"></div>
+<svg id="cursor" class="ab" width="52" height="60" viewBox="0 0 26 30" style="left:0;top:0;opacity:0;pointer-events:none;filter:drop-shadow(0 4px 8px #000a);transform-origin:2px 2px">
+  <path d="M2 2v22l6-6 4 9 4-2-4-9h8z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div>
+
+<div id="ui"><button id="pp">Pause</button><button id="mute" class="ghost">Sound on</button><input id="scrub" type="range" min="0" max="36" step="0.01" value="0" aria-label="Position in demo"><span id="tm">0.0 s</span></div>
+<div id="start"><button id="go"><svg class="ic" style="font-size:24px"><use href="#i-play"/></svg>Play with sound</button></div>
+<audio id="aud" src="boothwise-sound.mp3" preload="auto"></audio>
+
+<script>
+{
+const NAMES=["CIB", "Nahdet Misr", "Misr Life Insurance", "Digital Hub", "Al Baraka Bank", "Vodafone", "Egypt Trust", "GB Corp", "Al Ahly Sabbour Developments", "EDECS", "Nile Sugar", "Rich Bake", "Premier Group", "Egypt Education Platform (EEP)", "iQor", "Summit Technology Solutions", "Allianz", "AXA", "GIG Life Takaful", "RedCon Properties", "Savills", "STM", "Alstom", "Tawzef", "Virtual CHRO", "Lecico", "Parkville Pharma", "University of Hertfordshire", "CFI Egypt", "Lipton", "Fine", "MIRACO", "Tank", "Arabian Cement", "Mapei", "LMD", "Golden Hawk Logistics", "Damietta Alliance", "Alfyafy Foods (Virginia)", "Sphinx Glass", "Dakahlia", "Milky's", "Inur Holding", "United Tobacco Company", "CairoPac", "AKSA Egypt"];
+const PICK=["CIB","Nahdet Misr","Al Baraka Bank","Misr Life Insurance","Digital Hub","Vodafone","Egypt Trust","GB Corp"];
+const T=36, $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+const ease=x=>1-Math.pow(1-x,3), inout=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const lerp=(a,b,p)=>a+(b-a)*p;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const icon=(n,st="")=>`<svg class="ic" style="${st}"><use href="#i-${n}"/></svg>`;
+
+// ---------- build ----------
+$("hookTiles").innerHTML=Array.from({length:46},()=>`<div class="t" style="padding:0"></div>`).join("");
+$("coTiles").innerHTML=NAMES.map(n=>`<div class="t">${icon("bld")}<span>${esc(n)}</span></div>`).join("");
+const JOBS=[["CIB","Technology, Security & Data Analytics","Confirmed open","check","#15372a","#86dba8","chime"],
+ ["Vodafone (VOIS)","Senior Software Engineer (Python + AI)","Confirmed open","check","#15372a","#86dba8","chime"],
+ ["Nahdet Misr","Senior AI","Listed for this fair","flag","#262c66","#b9c0ff","blip"],
+ ["Misr Life Insurance","Data Science & Analytics, 0–1 years","Listed for this fair","flag","#262c66","#b9c0ff","blip"],
+ ["CIB","Principal AI Engineer","Not verified","alert","#3b2e14","#f0c777","low"]];
+$("jobs").innerHTML=JOBS.map(j=>`<div class="job"><div><div class="n">${esc(j[1])}</div><div class="c">${icon("bld")}${esc(j[0])}</div></div><span class="chip"><span class="ico"></span><span class="lbl"></span></span></div>`).join("");
+const CV=["“Built a RAG chatbot that cites its sources”","“FastAPI and PostgreSQL backend for 2,000 users”","“Trained a text classifier, F1 0.91”"];
+const RQ=["LLM, RAG and agents","Software development","Data science"];
+$("cvl").innerHTML=CV.map(x=>`<div>${x}</div>`).join("");$("req").innerHTML=RQ.map(x=>`<div>${x}</div>`).join("");
+$("route").innerHTML=PICK.slice(0,6).map((n,i)=>`<div class="ab" style="left:72px;top:${300+i*84}px;display:flex;gap:22px;align-items:center"><span class="num">${i+1}</span><span style="font-size:33px;font-weight:700">${esc(n)}</span></div>`).join("");
+$("conf").innerHTML=Array.from({length:70},(_,i)=>`<i class="ab" style="width:${10+i%3*6}px;height:${16+i%4*4}px;border-radius:3px;background:${["#d8f24a","#fff","#b9c0ff"][i%3]};left:0;top:0"></i>`).join("");
+const CMD="/boothwise amchamcdc.odoo.com/event/career-expo-2026-75/exhibitors";
+const SAY="“I saw CIB is hiring an AI solution architect for LLM, RAG and agents, so you're building a real AI team. Who should I speak to?”";
+const hookT=[...$("hookTiles").children],coT=[...$("coTiles").children],jobR=[...$("jobs").children],routeR=[...$("route").children],confP=[...$("conf").children];
+
+// ---------- cursor path and sound cues (one timeline drives both) ----------
+const CUR=[[4.9,1080,1080],[5.4,520,430],[7.05,520,430],[7.4,190,930],[7.5,190,930],[7.95,420,640],[8.2,420,640],[8.5,955,780],[8.75,955,780],[9.05,1120,1120],
+           [29.4,1120,1080],[30.0,665,760],[30.3,665,760],[30.8,570,760],[31.05,570,760],[31.5,1120,1120]];
+const CLICKS=[5.5,7.5,7.95,8.6,30.15,30.95];
+const TYPE0=5.65,TYPE1=7.0,SAY0=28,SAY1=30;
+const CUES=[["boom",1.0],["boom2",2.5],["riser",3.2],["whoosh",4.0],
+  ...CLICKS.map(t=>["click",t]),
+  ...Array.from({length:CMD.length},(_,i)=>["key",TYPE0+(TYPE1-TYPE0)*i/CMD.length]).filter((_,i)=>i%2===0),
+  ["pop",7.95],["pop",8.15],["send",8.62],["whoosh",8.75],
+  ...Array.from({length:10},(_,i)=>["tick",9.25+i*.14]),["sparkle",11.65],["whoosh",13.6],
+  ...JOBS.map((j,i)=>[j[6],15+i*.85]),["thud",19.0],["whoosh",20.2],
+  ...[0,1,2].map(i=>["zip",21.2+i*.7]),...Array.from({length:14},(_,i)=>["tick",23.4+i*.11]),["ding",25.05],["whoosh",26.3],
+  ...Array.from({length:6},(_,i)=>["pop",26.9+i*.18]),["ok",30.2],["check",31.0],["whoosh",31.6],["finale",32.05],["sparkle",33.0],["ding",34.1]];
+window.CUES=CUES.map(([k,t])=>({k,t:+t.toFixed(3)}));
+
+function at(path,t){if(t<=path[0][0])return path[0].slice(1);for(let i=1;i<path.length;i++){const [t1,x1,y1]=path[i],[t0,x0,y0]=path[i-1];if(t<=t1){const p=inout(seg(t,t0,t1));return[lerp(x0,x1,p),lerp(y0,y1,p)]}}return path[path.length-1].slice(1)}
+const wipe=(el,t,a,b,x,y)=>{const p=seg(t,a,b);el.style.opacity=t>=a?1:0;el.style.clipPath=p>=1?"none":`circle(${(inout(p)*1560).toFixed(1)}px at ${x}px ${y}px)`};
+const rise=(el,p,d=40)=>{el.style.opacity=p;el.style.transform=`translateY(${(1-ease(p))*d}px)`};
+const pop=(el,p)=>{el.style.opacity=cl(p*3);el.style.transform=`scale(${p<=0?0:back(p)})`};
+
+// fixed layout positions (unscaled)
+const pos=el=>{let x=0,y=0;for(let n=el;n&&n.id!=="stage";n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return[x,y]};
+let HT,CT;
+function measure(){HT=pos(hookT[17]).concat([hookT[17].offsetWidth,hookT[17].offsetHeight]);CT=coT.map(d=>pos(d).concat([d.offsetWidth,d.offsetHeight]))}
+
+function render(t){
+  if(!HT)measure();
+  const S=[1,2,3,4,5,6,7].map(i=>$("s"+i));
+  // ---- 1 hook 0-4.45
+  S[0].style.opacity=t<4.45?1:0;
+  const h1=$("h1");h1.style.transform=`scale(${1+.03*seg(t,0,4)})`;
+  const p2=seg(t,1,1.22),h2=$("h2");h2.style.opacity=cl(p2*2);h2.style.transform=`scale(${lerp(1.5,1,ease(p2))})`;
+  rise($("h3"),seg(t,2.5,2.8),30);
+  const shake=seg(t,1.18,1.5);$("s1in").style.transform=shake>0&&shake<1?`translate(${Math.sin(t*90)*12*(1-shake)}px,${Math.cos(t*70)*8*(1-shake)}px)`:"none";
+  const dim=seg(t,1,1.3);
+  hookT.forEach((d,i)=>{const me=i===17;d.style.opacity=me?1:1-.72*dim;d.style.background=me&&dim>0?"#d8f24a":"#ffffff3a";
+    const breathe=1+.04*Math.sin(t*3+i*.7)*(1-dim);const pulse=me?1+.15*Math.abs(Math.sin(Math.PI*seg(t,1.2,3.6)*2.5)):1;d.style.transform=`scale(${breathe*pulse})`;
+    d.style.boxShadow=me&&dim>0?`0 0 0 ${(t*28)%30}px rgba(216,242,74,${(1-((t*28)%30)/30)*.6})`:"none"});
+  // zoom transition: the lime booth grows to fill the screen
+  const z=$("zoom"),zp=inout(seg(t,3.95,4.4));
+  if(t>=3.95&&t<4.95){const[x,y,w,h]=HT;z.style.opacity=t<4.6?1:1-seg(t,4.6,4.95);z.style.left=lerp(x,-20,zp)+"px";z.style.top=lerp(y,-20,zp)+"px";z.style.width=lerp(w,1120,zp)+"px";z.style.height=lerp(h,1120,zp)+"px";z.style.borderRadius=lerp(10,0,zp)+"px"}else z.style.opacity=0;
+  // ---- 2 chat 4.4-9.2
+  if(t>=4.35&&t<9.3){wipe(S[1],t,4.35,4.9,540,540)}else S[1].style.opacity=0;
+  const out2=seg(t,8.75,9.2);$("s2in").style.transform=`scale(${1-.1*out2})`;$("s2in").style.opacity=1-out2;
+  const typed=CMD.slice(0,Math.round(CMD.length*seg(t,TYPE0,TYPE1)));$("typed").textContent=typed+(t>5.5&&t%0.8<0.45?"▍":" ");
+  $("field").style.borderColor=t>5.5?"#d8f24a":"#30343a";
+  $("drop").style.opacity=t>7.1&&t<7.98?.6+.4*Math.sin(t*14):0;
+  pop($("cvchip"),seg(t,7.95,8.25));pop($("rolechip"),seg(t,8.12,8.4));
+  const sb=$("send");sb.style.transform=`scale(${t>8.6&&t<8.8?.85:1}) rotate(${-25*seg(t,8.6,8.8)}deg)`;
+  // PDF being dragged
+  const pdf=$("pdf");
+  if(t>6.9&&t<8.05){const[cx,cy]=at(CUR,t);const grab=t>=7.5;pdf.style.opacity=seg(t,6.9,7.1)*(1-seg(t,7.92,8.02));
+    const px=grab?cx-40:120,py=grab?cy-30:860+Math.sin(t*6)*8;pdf.style.left=px+"px";pdf.style.top=py+"px";pdf.style.transform=`rotate(${grab?-8:0}deg) scale(${1-.5*seg(t,7.85,8.02)})`}else pdf.style.opacity=0;
+  // ---- 3 companies 8.8-14.1
+  const in3=ease(seg(t,8.8,9.25)),out3=inout(seg(t,13.6,14.1));
+  S[2].style.opacity=t>=8.8&&t<14.15?1:0;S[2].style.transform=`translate(${-1080*out3}px,${1080*(1-in3)}px)`;
+  const n=Math.round(46*ease(seg(t,9.2,10.6)));
+  $("c3").innerHTML=t<11.2?`It reads all <b>${n}</b> exhibitor pages…`:`…and picks the <b>8</b> that fit you best.`;
+  const fly=inout(seg(t,11.6,12.4)),fall=seg(t,11.3,12.1);
+  coT.forEach((d,i)=>{const on=PICK.includes(NAMES[i]);const f=seg(t,9.2+i*.03,9.5+i*.03);
+    if(on){const k=PICK.indexOf(NAMES[i]),[x,y]=CT[i],tx=100+(k%4)*226,ty=320+Math.floor(k/4)*242;
+      d.style.opacity=f;d.style.transform=`perspective(600px) translate(${(tx-x)*fly}px,${(ty-y)*fly}px) scale(${1+.9*fly}) rotateX(${90*(1-ease(f))}deg)`;d.classList.toggle("on",t>11.4)}
+    else{const fd=ease(cl(fall*1.4-(i%9)*.05));d.style.opacity=f*(1-fd);d.style.transform=`perspective(600px) translateY(${fd*(260+i%5*60)}px) rotate(${fd*(i%2?18:-18)}deg) rotateX(${90*(1-ease(f))}deg)`}});
+  const lens=$("lens"),lp=seg(t,9.3,10.9);lens.style.opacity=lp>0&&lp<1?Math.min(1,lp*6,(1-lp)*6):0;
+  lens.style.left=(80+760*lp)+"px";lens.style.top=(300+380*Math.abs(Math.sin(lp*Math.PI*1.5)))+"px";
+  // ---- 4 verify 13.6-20.7
+  const in4=inout(seg(t,13.6,14.1)),out4=seg(t,20.2,20.5);
+  S[3].style.opacity=t>=13.6&&t<20.75?1-out4:0;S[3].style.transform=`translateX(${1080*(1-in4)}px) scale(${1+.25*ease(out4)})`;
+  jobR.forEach((r,i)=>{const p=seg(t,14+i*.15,14.45+i*.15);r.style.opacity=p;r.style.transform=`translateX(${(1-ease(p))*160}px)`;
+    const c=r.querySelector(".chip"),done=t>=15+i*.85,j=JOBS[i];
+    c.querySelector(".lbl").textContent=done?j[2]:"Checking";
+    c.querySelector(".ico").innerHTML=done?icon(j[3],"font-size:28px"):icon("spin",`font-size:28px;transform:rotate(${t*540}deg)`);
+    c.style.background=done?j[4]:"#ffffff1a";c.style.color=done?j[5]:"#a3a9ad";
+    c.style.transform=`scale(${done?1+.18*Math.sin(Math.PI*seg(t,15+i*.85,15.3+i*.85)):1})`});
+  const sp=seg(t,19,19.25),st=$("stamp");st.style.opacity=cl(sp*3);st.style.transform=`scale(${lerp(2.2,1,ease(sp))}) rotate(${lerp(-14,-4,ease(sp))}deg)`;
+  // ---- 5 match 20.3-26.9
+  const in5=ease(seg(t,20.5,20.95));
+  S[4].style.opacity=t>=20.5&&t<26.95?in5:0;S[4].style.transform=`scale(${.85+.15*in5})`;
+  const cvs=[...$("cvl").children],rqs=[...$("req").children];let w="";
+  cvs.forEach((c,i)=>{const p=ease(seg(t,21.2+i*.7,21.75+i*.7));c.style.color=p>.5?"#d8f24a":"#eef0ee";rqs[i].style.color=p>.5?"#d8f24a":"#eef0ee";
+    const y1=pos(c)[1]+c.offsetHeight/2,y2=pos(rqs[i])[1]+rqs[i].offsetHeight/2;
+    if(p>0)w+=`<path d="M502 ${y1} C540 ${y1} 540 ${lerp(y1,y2,p)} ${lerp(502,578,p)} ${lerp(y1,y2,p)}" fill="none" stroke="#d8f24a" stroke-width="5" stroke-linecap="round"/><circle cx="502" cy="${y1}" r="8" fill="#d8f24a"/>`+(p>=1?`<circle cx="578" cy="${y2}" r="8" fill="#d8f24a"/>`:"")});
+  $("wires").innerHTML=w;
+  const gp=ease(seg(t,23.4,25));$("score").textContent=Math.round(78*gp);
+  $("ringF").setAttribute("stroke-dasharray",`${50*gp} 100`);$("ringH").setAttribute("stroke-dasharray",`0 ${50*gp} ${28*gp} 100`);
+  $("fv").textContent=Math.round(50*gp)+" / 60";$("hv").textContent=Math.round(28*gp)+" / 40";
+  // ---- 6 route 26.3-31.9
+  if(t>=26.3&&t<32.2)wipe(S[5],t,26.3,26.85,172,900);else S[5].style.opacity=0;
+  $("rline").style.height=420*ease(seg(t,26.8,28))+"px";
+  routeR.forEach((r,i)=>{const p=seg(t,26.9+i*.18,27.25+i*.18);r.style.opacity=cl(p*3);r.style.transform=`translateX(${(1-ease(p))*-40}px)`;r.firstChild.style.transform=`scale(${p<=0?0:back(p)})`;
+    r.firstChild.style.background=i===0?"#d8f24a":"#4552f0";r.firstChild.style.color=i===0?"#15171a":"#fff"});
+  const bp=seg(t,27.5,27.9),bb=$("bubble");bb.style.opacity=cl(bp*2);bb.style.transform=`scale(${bp<=0?.6:lerp(.6,1,back(bp))})`;bb.style.transformOrigin="0 0";
+  $("say").textContent=SAY.slice(0,Math.ceil(SAY.length*seg(t,SAY0,SAY1)));
+  const copied=t>=30.15;$("copy").lastChild.textContent=copied?"Copied":"Copy";$("copy").style.transform=`scale(${t>30.15&&t<30.3?.9:1})`;
+  const vis=t>=30.95;$("boxtick").style.opacity=vis?1:0;$("box").style.background=vis?"#d8f24a":"transparent";$("box").style.borderColor=vis?"#d8f24a":"#a3a9ad";
+  $("box").style.transform=`scale(${vis?1+.25*Math.sin(Math.PI*seg(t,30.95,31.2)):1})`;
+  $("vc").textContent=(vis?1:0)+" of 8 visited";$("vbar").style.width=12.5*ease(seg(t,30.95,31.4))+"%";
+  // ---- 7 end 31.6-36
+  if(t>=31.6)wipe(S[6],t,31.6,32.1,570,760);else S[6].style.opacity=0;
+  $("lp").style.strokeDashoffset=1-ease(seg(t,32.1,33));
+  [$("d1"),$("d2")].forEach((d,i)=>{const p=seg(t,32.05+i*.95,32.35+i*.95);d.style.transform=`scale(${p<=0?0:back(p)})`});
+  rise($("e1"),seg(t,32.5,32.9));rise($("e2"),seg(t,33,33.4),20);rise($("e3"),seg(t,33.5,33.9),20);rise($("e4"),seg(t,34,34.4),20);
+  const ring=(t*1.1)%1;$("cta").style.boxShadow=t>34?`0 0 0 ${ring*26}px rgba(216,242,74,${(1-ring)*.55})`:"none";
+  const ct=t-33;confP.forEach((c,i)=>{if(ct<0||ct>2.6){c.style.opacity=0;return}const a=-Math.PI/2+(((i*137)%100)/100-.5)*2.6,v=700+(i*53)%600;
+    const x=540+Math.cos(a)*v*ct,y=300+Math.sin(a)*v*ct+700*ct*ct;c.style.opacity=1-seg(ct,1.8,2.6);c.style.transform=`translate(${x}px,${y}px) rotate(${(i*47+ct*600*(i%2?1:-1))%360}deg)`});
+  // ---- cursor and click ripple
+  const cur=$("cursor"),on=(t>4.9&&t<9.05)||(t>29.4&&t<31.5),[cx,cy]=at(CUR,t);
+  cur.style.opacity=on?1:0;const down=CLICKS.some(c=>t>=c&&t<c+.12)||(t>=7.5&&t<7.95);
+  cur.style.transform=`translate(${cx}px,${cy}px) scale(${down?.85:1})`;
+  const rp=$("ripple"),lc=CLICKS.filter(c=>t>=c&&t<c+.45).pop();
+  if(lc!==undefined){const q=seg(t,lc,lc+.45),[rx,ry]=at(CUR,lc);rp.style.opacity=1-q;rp.style.transform=`translate(${rx-10}px,${ry-10}px) scale(${1+q*4})`}else rp.style.opacity=0;
+}
+window.render=render;
+
+if(location.hash==="#rec"){document.body.classList.add("rec");render(0)}
+else{
+  const fit=()=>{$("stage").style.transform=`scale(${Math.min(innerWidth,innerHeight-70)/1080})`};fit();addEventListener("resize",fit);
+  const A=$("aud"),sc=$("scrub"),pp=$("pp"),mu=$("mute");let t=0,last=performance.now(),play=false,muted=false;
+  const sync=()=>{try{A.currentTime=t}catch(_){}};
+  const setPlay=v=>{play=v;pp.textContent=v?"Pause":(t>=T?"Replay":"Play");if(v){if(t>=T)t=0;sync();if(!muted)A.play().catch(()=>{})}else A.pause()};
+  $("go").onclick=()=>{$("start").remove();t=0;setPlay(true)};
+  pp.onclick=()=>setPlay(!play);
+  mu.onclick=()=>{muted=!muted;mu.textContent=muted?"Sound off":"Sound on";A.muted=muted;if(!muted&&play){sync();A.play().catch(()=>{})}};
+  sc.oninput=()=>{t=+sc.value;sync();render(t)};
+  addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();pp.click()}if(e.key==="ArrowRight"){t=Math.min(T,t+2);sync()}if(e.key==="ArrowLeft"){t=Math.max(0,t-2);sync()}});
+  const loop=now=>{if(play){if(!muted&&!A.paused&&Math.abs(A.currentTime-t)<.5)t=A.currentTime;else t+=(now-last)/1000;if(t>=T){t=T;setPlay(false)}}
+    last=now;sc.value=t;$("tm").textContent=t.toFixed(1)+" s";render(t);requestAnimationFrame(loop)};
+  render(0);requestAnimationFrame(loop);
+}
+}
+</script>
+</body></html>
