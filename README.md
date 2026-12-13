@@ -1,54 +1,229 @@
 <p align="center"><img src="logo.svg" width="96" alt="Boothwise logo"></p>
 
 <h1 align="center">Boothwise</h1>
-<p align="center"><b>A free job fair planner for Claude.</b><br>Give it a fair's link and your CV. It tells you which booths to visit, which jobs are really open, and what to say at each one.</p>
 
-<p align="center"><a href="demo/boothwise-demo.mp4"><img src="demo/cover.png" width="420" alt="Demo video: 46 companies, only 1 confirmed job open to a fresh grad"></a><br><sub>Click to watch the 36-second demo (with sound).</sub></p>
+<p align="center"><b>A free job fair planner for Claude.</b><br>
+Give it a job fair's link and your CV. It tells you which booths to visit, which jobs are really open, and what to say at each one.</p>
 
-## What you get
+<p align="center">
+<a href="#install">Install</a> &middot;
+<a href="#how-to-use-it">Use</a> &middot;
+<a href="#how-it-works">How it works</a> &middot;
+<a href="#what-you-get">Output</a> &middot;
+<a href="#demo">Demo</a>
+</p>
 
-- **Every exhibitor**, read from the fair's own pages, then the best matches for your CV and target role researched in depth.
-- **Openings with a status you can trust.** A script fetches every posting and decides its status: *Confirmed open*, *Listed for this fair*, or *Not verified*. The AI is never allowed to call a job open.
-- **CV matches that quote your CV word for word**, plus the gaps a recruiter will notice.
-- **A route through the fair**: who to visit first, an opening line for each booth, interview questions, company facts with sources.
-- **One page for your phone**, with a visited checklist and copy buttons. It works offline at the venue.
+<p align="center"><a href="demo/boothwise-demo.mp4"><img src="docs/preview.gif" width="480" alt="Boothwise demo preview"></a><br>
+<sub>Preview of the demo. <a href="demo/boothwise-demo.mp4">Watch the full 36-second video with sound.</a></sub></p>
+
+---
+
+## The problem
+
+A big job fair can have 40 or more companies, and you have one afternoon. Most exhibitor pages say "we are hiring" without saying for what, job boards are full of postings that closed months ago, and AI assistants will happily tell you a company is hiring when it is not. Walking up to a recruiter and asking about a job that does not exist costs you credibility.
+
+Boothwise reads the whole fair for you, checks every job it mentions, and hands you a short route with an opening line for each booth. Anything it cannot confirm is labelled as such.
+
+## Features
+
+- **Reads every exhibitor** from the fair's own pages, including each company's exhibitor page, where many list the roles they are bringing.
+- **Picks the companies that fit you**, from your CV and target role, and researches the best ones in depth (8 to 10 by default, fewer when the fair is today or tomorrow).
+- **Checks every job with code, not with the AI.** A script fetches each posting and decides its status. The AI can propose a job; only the script can call it open.
+- **Quotes your CV word for word** for every match it claims, and names the gaps a recruiter will notice.
+- **Sources every company fact** with the link it was read from.
+- **Plans your route**: who to visit first, an opening line for each booth, likely interview questions, and what to prepare.
+- **One page for your phone** with a visited checklist, copy buttons and search. It is a single HTML file, so it works offline at the venue.
+- **Private by design**: searches use company and role names only, never your name, contact details or CV text. It never applies, registers or uploads anything for you.
+
+## Screenshots
+
+These frames are from the demo video. The demo uses real exhibitor names from the AmCham Egypt Career Expo 2026 and a made-up CV.
+
+| | |
+|---|---|
+| <img src="docs/screenshots/01-hook.png" width="400" alt="46 companies, only 1 confirmed job open to a fresh grad"> | <img src="docs/screenshots/02-paste-link.png" width="400" alt="Pasting the fair link and dropping in a CV"> |
+| **The question.** 46 exhibitors, and only one confirmed job a fresh graduate could apply for. | **Start.** Paste the fair's link into Claude and add your CV. |
+| <img src="docs/screenshots/03-pick-companies.png" width="400" alt="The 8 companies that fit best"> | <img src="docs/screenshots/04-verify-jobs.png" width="400" alt="Job checks with statuses"> |
+| **Shortlist.** It reads every exhibitor page and picks the ones that fit you. | **Verification.** Each job gets a status from the script: confirmed, listed for this fair, or not verified. |
+| <img src="docs/screenshots/05-cv-match.png" width="400" alt="CV lines matched to requirements"> | <img src="docs/screenshots/06-route.png" width="400" alt="Route and opening line"> |
+| **Match.** Each claim quotes the CV and links to what the company is asking for. The score splits into fit and hiring evidence. | **Route.** A visiting order, an opening line to copy, and a visited checklist. |
 
 ## Install
 
-Boothwise is a [Claude Code](https://claude.com/claude-code) skill. It needs Python 3.10 or later; `pypdf` is used for PDF CVs if installed.
+Boothwise is a skill for [Claude Code](https://claude.com/claude-code). You need:
+
+- Claude Code (CLI, desktop app or IDE extension)
+- Python 3.10 or later
+- `pypdf`, only if your CV is a PDF (a `.txt` or `.md` CV works without it)
+
+macOS or Linux:
 
 ```bash
 git clone https://github.com/radwahamada1/boothwise
+mkdir -p ~/.claude/skills
 cp -r boothwise/skills/boothwise ~/.claude/skills/
-pip install pypdf   # optional, for PDF CVs
+pip install pypdf
 ```
 
-On Windows (PowerShell): `Copy-Item -Recurse boothwise\skills\boothwise $HOME\.claude\skills\`
+Windows (PowerShell):
 
-## Use
+```powershell
+git clone https://github.com/radwahamada1/boothwise
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse boothwise\skills\boothwise "$HOME\.claude\skills\"
+py -m pip install pypdf
+```
+
+Restart Claude Code and the `/boothwise` command is available.
+
+## How to use it
 
 ```
 /boothwise <fair link> [target role] [CV file]
 ```
 
-For example: `/boothwise https://example.com/career-fair/exhibitors "AI engineer" cv.pdf`
+Examples:
 
-## How it stays honest
+```
+/boothwise https://example.com/career-fair-2026/exhibitors "AI engineer" ~/Documents/cv.pdf
+/boothwise https://example.com/job-fair "data analyst, graduate"
+```
 
-| Rule | How it is enforced |
+You can also just describe it: "Here is the exhibitor list for Saturday's career fair, which booths should I visit?" and paste the list.
+
+If you leave out the CV, Boothwise uses the one from your last run, or asks for it. A LinkedIn profile cannot be read by link: export it with "Save to PDF" and pass that file.
+
+A run takes a few minutes and saves its progress after each company, so it can resume if interrupted.
+
+## What you get
+
+**In the chat**, a short answer:
+
+1. The top 3 companies to visit, and why
+2. Confirmed openings, with direct links
+3. What to do before the fair (registration, deadlines, how many CVs to print)
+4. What could not be verified
+
+**A report page** (`report.html`) with:
+
+| Section | What it contains |
 |---|---|
-| Never invent a vacancy | `jobfair.py verify` fetches each posting and writes `receipts.json`; the report reads status only from there |
-| Never invent facts about you | Every CV claim must appear verbatim in your CV, or the report refuses to build |
-| Never invent company facts | Every fact carries the link it came from |
-| "Not found" is not "not hiring" | Where it searched is logged and shown |
-| Keep you private | Searches use company and role names only; it never applies, registers or uploads anything for you |
+| Headline | How many companies, how many openings are confirmed online, how many roles exhibitors named for the fair |
+| Route | Companies in visiting order, each with a score, the reasons, and an opening line with a Copy button |
+| Company cards | Openings with status and link, company facts with sources, interview questions, talking points |
+| How your CV matches | Each requirement next to the line of your CV that meets it, plus the gaps |
+| Other exhibitors | Every remaining company with a one-line note, searchable |
+| Checklist | A visited box on each company, saved on your phone, with a progress bar |
 
-## Interactive demo
+**A run folder** with everything the report was built from:
 
-Open [`demo/index.html`](demo/index.html) in a browser for the playable version with sound, pause and a scrubber. The animation, the soundtrack (synthesised from scratch in `demo/src/synth.py`) and the recorder are in `demo/src/`.
+| File | Purpose |
+|---|---|
+| `run.json` | Companies, openings, facts and sources gathered during research |
+| `receipts.json` | Job statuses, written only by the verification script |
+| `cv.txt` | The text of your CV, with contact details removed |
+| `evidence/` | Exact page text saved from the browser, for jobs that could only be seen there |
+| `report.html` | The final page |
 
-The demo uses exhibitor names from a real run on the AmCham Egypt Career Expo 2026 and a made-up CV.
+## How it works
+
+```
+fair link --> read every exhibitor --> shortlist --> research --> verify --> check --> report
+                (script + browser)     (AI)          (AI, web)    (script)   (script)   (script)
+```
+
+The rule throughout: **the AI proposes, the code decides.** Steps that need judgement (who fits, what to say) are done by Claude. Steps where a mistake would mislead you are done by `scripts/jobfair.py`, which uses only the Python standard library.
+
+### Job statuses
+
+| Status | Meaning | How it is decided |
+|---|---|---|
+| Confirmed open | The posting is live | The script fetched the posting page and found the exact title and the company, or found it on the company's public job board feed (Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Recruitee) |
+| Listed for this fair | The company named this role for the fair | The exact title appears as its own line on the company's exhibitor page |
+| Seen in browser | Visible only in a browser | The page text was saved exactly as read; never shown as confirmed |
+| Not verified | Could not be checked | Page blocked, title missing, company not named, or no way to apply |
+| Closed | No longer open | Page gone, marked closed, or past its closing date |
+
+### Scoring
+
+Each researched company gets a score out of 100:
+
+- **Fit, up to 60**: how well your CV meets what the company is asking for, based on quoted CV lines
+- **Hiring evidence, up to 40**: the strongest job status found for a role that matches you, reduced when the role is a stretch or unclear
+
+The score only orders the route. The reasons and sources are always shown next to it.
+
+### Checks before the report is built
+
+`jobfair.py check` refuses to build the report if:
+
+- a CV quote does not appear in your CV word for word
+- a company fact, event note or interview report has no source link
+- a link is not a real web address, or a company was left out without a reason
+
+Job statuses are never read from `run.json`: the report takes them only from `receipts.json`, which only `verify` writes.
+
+### Script commands
+
+```
+jobfair.py init <folder> --cv <file> --role "<role>" [--url <link>]   create a run folder, extract and redact the CV
+jobfair.py page <url> [--grep <text>]                                 list a page's text, image alt text and links
+jobfair.py jobs <folder> --company <name> --ats <board> --slug <id> --source <url>
+                                                                      read a company's public job board feed
+jobfair.py verify <folder>                                            fetch every posting and decide its status
+jobfair.py check <folder>                                             validate run.json
+jobfair.py report <folder>                                            check, score and build report.html
+```
+
+## Limitations
+
+- **Some sites block automated reading.** LinkedIn and Glassdoor usually do. Boothwise does not work around blocks; it uses other sources and marks what it could not read.
+- **"Not found" is not "not hiring".** A company with no posting online may still take CVs at its booth. The report shows where it searched.
+- **Booth numbers and floor plans** are only included when the fair publishes them.
+- **Interview questions** come from public interview reports when available. When none can be read, the report says the questions are suggestions.
+- **Exhibitor lists** that are images only need a screenshot read, which is slower and can miss names. The report says if the list may be incomplete.
+
+## Privacy
+
+- Your CV stays on your computer. Contact details are removed from `cv.txt`.
+- Web searches contain company and role names only.
+- Boothwise never applies, registers, sends messages or uploads files for you.
+- The report contains lines from your CV, so think before sharing it publicly.
+
+## Demo
+
+- **Video**: [`demo/boothwise-demo.mp4`](demo/boothwise-demo.mp4), 1080 x 1080, 36 seconds, with sound
+- **Interactive version**: download [`demo/index.html`](demo/index.html) and [`demo/boothwise-sound.mp3`](demo/boothwise-sound.mp3) into one folder and open the page. It has play, pause, mute and a scrubber.
+- **Sources**: [`demo/src/`](demo/src) has the animation (`v2.src.html`), the recorder (`rec.mjs`, which drives a headless browser frame by frame), and the soundtrack generator (`synth.py`). The music and sound effects are synthesised from scratch, with no samples.
+
+## Project structure
+
+```
+boothwise/
+|-- skills/boothwise/          the skill: copy this folder into ~/.claude/skills/
+|   |-- SKILL.md               instructions Claude follows
+|   |-- references/
+|   |   |-- format.md          the run.json format
+|   |   `-- research.md        how to research each company
+|   `-- scripts/
+|       |-- jobfair.py         init, page, jobs, verify, check, report
+|       `-- report.py          builds the report page
+|-- demo/                      video, interactive demo and their sources
+|-- docs/                      screenshots and preview
+|-- logo.svg
+`-- LICENSE
+```
+
+## Contributing
+
+Issues and pull requests are welcome, especially:
+
+- job board formats the verifier does not read yet
+- fair websites whose exhibitor lists it misses
+- translations of the report page
+
+Please include the fair or job link that shows the problem.
 
 ## License
 
-MIT
+[MIT](LICENSE)
