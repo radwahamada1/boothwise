@@ -320,7 +320,7 @@ def share_link(data, viewer):
 def share_page(link, data):
     """A local page holding the link, so nobody has to copy 20,000 characters by hand."""
     what = ("the full plan, including lines from your CV and your skill gaps" if data["full"] else
-            "the route, companies, checked openings and research. Nothing from your CV")
+            "the route, companies, checked openings and research, but no lines quoted from your CV and none of your skill gaps")
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Share: {e(data["event"]["name"])}</title><link rel="icon" href="{FAVICON}"><style>{CSS}
 .box{{max-width:640px;margin:40px auto;padding:0 16px}}textarea{{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace;field-sizing:fixed}}.row{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}}a.btn{{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none}}</style></head>
