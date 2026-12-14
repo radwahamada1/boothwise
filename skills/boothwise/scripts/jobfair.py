@@ -5,7 +5,7 @@
   jobs    read a company's public job board feed and record what is really listed
   verify  fetch every posting in run.json and decide its status
   check   validate run.json
-  report  check, score, and build report.html
+  report  check, score, and build report.html and summary.md (the chat answer)
 
 An opening's status comes only from receipts.json, which only this script writes.
 Standard library only; pypdf is used for PDF CVs when installed.
