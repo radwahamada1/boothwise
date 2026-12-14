@@ -18,6 +18,10 @@ Give it a job fair's link and your CV. It tells you which booths to visit, which
 
 ---
 
+## The job fair playbook
+
+New to job fairs? Read [The tech job fair playbook](https://radwahamada1.github.io/boothwise/guide/), a free guide for developers of any specialization. It covers what to prepare, a 30-second pitch, what to ask at each booth, practice questions for 11 tracks from AI to networks, and how to follow up. It uses ITIDA's IEF25 as a worked example. No install needed.
+
 ## The problem
 
 A big job fair can have 40 or more companies, and you have one afternoon. Most exhibitor pages say "we are hiring" without saying for what, job boards are full of postings that closed months ago, and AI assistants will happily tell you a company is hiring when it is not. Walking up to a recruiter and asking about a job that does not exist costs you credibility.
@@ -260,7 +264,7 @@ boothwise/
 |       `-- report.py          builds the report page
 |-- demo/                      video, interactive demo and their sources
 |-- docs/                      screenshots, preview, and view/ (the share-link viewer, on GitHub Pages)
-|-- tools/                     viewer.js and build_viewer.py, which builds docs/view/index.html
+|-- tools/                     sources for docs/view (viewer.js, build_viewer.py) and docs/guide (guide.src.html, build_guide.py)
 |-- AGENTS.md                  instructions for agents that open this repository
 |-- install.py                 installer for Claude Code, Codex, Gemini CLI, Copilot, Cursor
 |-- logo.svg

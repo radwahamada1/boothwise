@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical job fair plan for tech developers of any specialization: what to prepare, what to say at each booth, practice questions by track, and follow-up. With ITIDA's IEF25 as a worked example.">
+<title>The tech job fair playbook | Boothwise</title><link rel="icon" href="{{FAVICON}}"><style>{{CSS}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}.toc li{margin:0}.toc a{display:inline-flex;min-height:40px;align-items:center;padding:6px 14px;border-radius:99px;border:1px solid #ffffff73;color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}.toc a:hover{background:#ffffff22}
+.lead{font-size:1.1rem;max-width:70ch}.grid3{display:grid;gap:20px}.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.panel h3{margin-bottom:6px}
+.tracks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tpl{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0;position:relative}.tpl p{margin:0 0 10px;font-size:1.02rem}.tpl b{background:light-dark(#e6e8ff,#262c66);color:var(--fair);padding:0 4px;border-radius:4px;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.95rem}th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}th{font-size:.85rem;color:var(--mute);font-weight:600;border-top:0}.tw{overflow-x:auto}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.tag{display:inline-block;font-size:.8rem;font-weight:600;padding:1px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.tag.on{background:var(--lime);color:#15171a}
+tr.dim{opacity:.45}.kw{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;background:var(--soft);padding:1px 6px;border-radius:6px}
+.flag{display:grid;gap:16px}.flag ul{margin-top:4px}.good h4{color:var(--ok)}.bad h4{color:var(--bad)}
+.foot{border-top:1px solid var(--line);margin-top:56px;padding-top:18px}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,1fr)}.flag{grid-template-columns:1fr 1fr}}
+@media print{.tracks,.copy,.toc{display:none!important}.trk[hidden]{display:block!important}tr.dim{opacity:1}}
+</style></head>
+<body id="top">
+<div class="top"><div class="row"><a class="logo" href="#top">{{LOGO}}Boothwise</a><div class="prog" aria-live="polite"><span></span><progress value="0" max="1" aria-label="Checklist progress"></progress></div></div></div>
+<main>
+<section class="hero"><span class="slot"></span>
+<h1>The tech job fair playbook</h1>
+<p class="when">A practical plan for developers of any specialization, from AI and frontend to DevOps and security. Use it for any job fair. The worked example at the end is ITIDA's IEF25 in Cairo.</p>
+<ul class="toc">
+<li><a href="#week">Before</a></li><li><a href="#targets">Pick companies</a></li><li><a href="#pitch">Your pitch</a></li><li><a href="#booth">At the booth</a></li><li><a href="#tracks">By track</a></li><li><a href="#after">After</a></li><li><a href="#ief25">IEF25 example</a></li>
+</ul></section>
+
+<section class="two">
+<div>
+<h2>Five rules that matter most</h2>
+<ol>
+<li><b>Research beats walking around.</b> Most visitors drift from booth to booth. Pick 5 to 8 companies in advance and go to those first, while recruiters are fresh.</li>
+<li><b>A booth is not a job.</b> Before the fair, check each company's careers page. "We're always hiring" is not an opening; a posting you can link to is.</li>
+<li><b>Not posted is not the same as not hiring.</b> Small firms often hire through the fair itself. Ask.</li>
+<li><b>Show, don't list.</b> One project you can demo on your phone in 60 seconds is worth more than ten skills on a CV.</li>
+<li><b>The fair is day one.</b> Most offers come from the follow-up, in the two days after.</li>
+</ol>
+</div>
+<div class="ready">
+<div><h2>How to use this page</h2>
+<p class="sub">Tick the checklists as you go: your ticks are saved in this browser only. Choose your track in <a href="#tracks">By track</a> to see the pitch, practice questions and keywords for your field, and to highlight the matching companies in the IEF25 example.</p>
+<p class="sub">Nothing here is about one person's CV: fill the blanks in each template with your own projects.</p></div>
+</div>
+</section>
+
+<section id="week"><h2>Before the fair</h2>
+<div class="grid3">
+<div class="panel"><h3>One week before</h3><ul class="todo">
+<li><label><input type="checkbox" data-k="w1"><span>Register for the fair, and keep the confirmation email. Some fairs, like IEF25, use it to apply on the day.</span></label></li>
+<li><label><input type="checkbox" data-k="w2"><span>Get the exhibitor list. Sort it into employers, recruiters, associations and others (see <a href="#targets">Pick companies</a>).</span></label></li>
+<li><label><input type="checkbox" data-k="w3"><span>For your top 8 employers, open their careers page and note any role that fits your track and level, with its link.</span></label></li>
+<li><label><input type="checkbox" data-k="w4"><span>Update your CV: one page, your track in the title line, 2 or 3 projects with what you built and the result.</span></label></li>
+<li><label><input type="checkbox" data-k="w5"><span>Clean up GitHub: pin your best 3 repositories, each with a README, a screenshot and how to run it.</span></label></li>
+<li><label><input type="checkbox" data-k="w6"><span>Update LinkedIn to match your CV, and make a QR code that opens it.</span></label></li>
+</ul></div>
+<div class="panel"><h3>The day before</h3><ul class="todo">
+<li><label><input type="checkbox" data-k="d1"><span>Write your 30-second pitch (template below) and say it out loud five times.</span></label></li>
+<li><label><input type="checkbox" data-k="d2"><span>Prepare one demo you can show on your phone in under a minute: a live link, a short screen recording, or screenshots.</span></label></li>
+<li><label><input type="checkbox" data-k="d3"><span>Write 2 questions for each target company that its website doesn't answer.</span></label></li>
+<li><label><input type="checkbox" data-k="d4"><span>Practise 3 technical questions from your track, out loud, with a timer.</span></label></li>
+<li><label><input type="checkbox" data-k="d5"><span>Print 10 to 15 CVs, unless the fair says it collects them online.</span></label></li>
+<li><label><input type="checkbox" data-k="d6"><span>Plan the route: arrive at opening time, when queues are short.</span></label></li>
+</ul></div>
+<div class="panel"><h3>What to bring</h3><ul class="todo">
+<li><label><input type="checkbox" data-k="b1"><span>National ID or the ID the fair asks for.</span></label></li>
+<li><label><input type="checkbox" data-k="b2"><span>A charged phone and a power bank: you'll show demos, scan QR codes, and maybe apply online.</span></label></li>
+<li><label><input type="checkbox" data-k="b3"><span>Printed CVs in a folder, so they stay flat.</span></label></li>
+<li><label><input type="checkbox" data-k="b4"><span>A notebook or notes app, for names and next steps.</span></label></li>
+<li><label><input type="checkbox" data-k="b5"><span>Water and something to eat: queues can be long.</span></label></li>
+<li><label><input type="checkbox" data-k="b6"><span>Clothes one step smarter than the company's everyday style.</span></label></li>
+</ul></div>
+</div></section>
+
+<section id="targets"><h2>Pick the right companies</h2>
+<p class="lead">Exhibitor lists mix real employers with organisers, associations and recruiters. Sort them before you go.</p>
+<div class="tw"><table>
+<tr><th>Type</th><th>How to spot it</th><th>What to do</th></tr>
+<tr><td><b>Tech employers</b></td><td>Software houses, product companies, banks and telecoms with tech teams, start-ups</td><td>Your priority. Research them and visit them first.</td></tr>
+<tr><td><b>Shared-service and outsourcing centres</b></td><td>"Global solutions", "shared services", customer-experience (CX) firms</td><td>Some hire developers, data and IT support staff. Check their careers page for tech roles before you queue.</td></tr>
+<tr><td><b>Recruiters and job boards</b></td><td>"Talent", "HR", "recruitment", job sites</td><td>Quick stop: leave your CV and ask which clients hire for your track.</td></tr>
+<tr><td><b>Associations and government bodies</b></td><td>Chambers, federations, ministries</td><td>Not employers, but good for training programmes, internships and contacts.</td></tr>
+<tr><td><b>Everyone else</b></td><td>Food, energy, marketing, consulting</td><td>Skip unless they have a digital team. A quick look at their careers page tells you.</td></tr>
+</table></div>
+<h3 style="margin-top:24px">Score each employer from 0 to 3 on four things</h3>
+<ul>
+<li><b>Skills:</b> how much their stack overlaps with yours</li>
+<li><b>Role:</b> how close their work is to your track</li>
+<li><b>Level:</b> whether they hire juniors or interns (look at the years they ask for)</li>
+<li><b>Openings:</b> 3 if a matching role is posted and live, 1 if you only heard they're hiring, 0 if nothing</li>
+</ul>
+<p class="sub">Visit the highest totals first. Where to look for openings: the company's own careers page first, then LinkedIn Jobs and local boards (in Egypt: WUZZUF, Bayt, Forasna). Link the posting itself, not a search page.</p>
+</section>
+
+<section id="pitch" class="two">
+<div><h2>Your 30-second pitch</h2>
+<div class="tpl"><p id="t-pitch">Hi, I'm <b>name</b>, a <b>track</b> developer. Recently I built <b>project</b>, which <b>what it does, with one number</b>, using <b>2 or 3 tools</b>. I saw that you <b>something specific about this company</b>, and I'd like to work on <b>that kind of problem</b>. Are you hiring <b>juniors / interns</b> for that team?</p><button class="copy" data-c="t-pitch">Copy</button></div>
+<p class="sub">Under 60 words. One project, one number, one reason this company. End with a question, so the recruiter talks next.</p>
+<p class="sub">Choose your track in <a href="#tracks">By track</a> for a filled-in example.</p></div>
+<div><h2>Questions that make you memorable</h2>
+<ul>
+<li>"What does a new <b>junior</b> work on in their first three months?"</li>
+<li>"Which tools does the team use day to day, and which are you moving to?"</li>
+<li>"What does your hiring process look like after today, and how long does it take?"</li>
+<li>"Is this role posted online, or should I apply through you?"</li>
+<li>"What separates the candidates you hire from the ones you don't?"</li>
+<li>"Who should I follow up with, and how?"</li>
+</ul>
+<p class="sub">Avoid questions the website answers, like "What does your company do?"</p></div>
+</section>
+
+<section id="booth"><h2>At the booth</h2>
+<div class="grid3">
+<div class="panel"><h3>1. Open (30 seconds)</h3><p>Handshake, your pitch, your question. If there's a queue, have your phone demo ready before your turn.</p></div>
+<div class="panel"><h3>2. Show (60 seconds)</h3><p>If they ask about your work, show the demo instead of describing it. Name your part in it if it was a team project.</p></div>
+<div class="panel"><h3>3. Close (30 seconds)</h3><p>Ask about next steps and who to follow up with. Get a name, a card or a LinkedIn. Note one detail from the conversation as soon as you leave.</p></div>
+</div>
+<div class="flag" style="margin-top:20px">
+<div class="good"><h4>Good signs</h4><ul><li>They ask for your GitHub or a demo.</li><li>They tell you the next step and a timeline.</li><li>They introduce you to an engineer at the booth.</li><li>They name a specific team or project.</li></ul></div>
+<div class="bad"><h4>Be careful</h4><ul><li>Fees for training or "placement" before you're hired.</li><li>A "developer" role that is really sales or call-centre work.</li><li>No company name on the contract, or pressure to sign the same day.</li><li>Unpaid "trial projects" that take more than a day.</li></ul></div>
+</div>
+</section>
+
+<section id="tracks"><h2>By track</h2>
+<p class="sub">Choose your field. The pitch example, practice questions and keywords change, and the IEF25 table highlights companies that fit. The practice questions are written for practice, not taken from any company.</p>
+<div class="tracks" role="tablist">
+<button data-t="all" aria-pressed="true">All tracks</button>
+<button data-t="ai" aria-pressed="false">AI / ML</button>
+<button data-t="fe" aria-pressed="false">Frontend</button>
+<button data-t="be" aria-pressed="false">Backend</button>
+<button data-t="fs" aria-pressed="false">Full stack</button>
+<button data-t="data" aria-pressed="false">Data</button>
+<button data-t="ops" aria-pressed="false">DevOps / Cloud</button>
+<button data-t="sec" aria-pressed="false">Cybersecurity</button>
+<button data-t="mob" aria-pressed="false">Mobile</button>
+<button data-t="qa" aria-pressed="false">QA / Testing</button>
+<button data-t="emb" aria-pressed="false">Embedded / IoT</button>
+<button data-t="net" aria-pressed="false">Networks / IT</button>
+</div>
+<div class="cards">
+
+<article class="card trk" data-t="ai"><h3>AI / ML</h3>
+<h4>Bring</h4><p>One model or LLM app you can demo: the problem, the data, how you measured it, and what you'd improve.</p>
+<div class="tpl"><p id="p-ai">Hi, I'm <b>name</b>, an AI engineer. I built a document Q&amp;A assistant that answers from 2,000 pages with retrieval, and I measured it on 100 test questions. I saw you <b>use AI in your product</b>, and I'd like to work on that. Do you hire juniors for it?</p><button class="copy" data-c="p-ai">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>How do you tell if a model is overfitting, and what do you do about it?<div class="sub">Train against validation curves; more data, regularisation, simpler model, early stopping.</div></li>
+<li>Precision or recall: which matters more for fraud detection, and why?<div class="sub">Tie it to the cost of each mistake; mention thresholds and the PR curve.</div></li>
+<li>How would you stop an LLM app from making up answers?<div class="sub">Retrieval with citations, refusing when nothing is found, evaluation on a fixed question set.</div></li>
+<li>Walk me through deploying a model to production.<div class="sub">Packaging, an API, monitoring for drift, rollback.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Machine Learning Engineer</span> <span class="kw">AI Engineer</span> <span class="kw">Data Scientist</span> <span class="kw">NLP Engineer</span> <span class="kw">Computer Vision</span> <span class="kw">LLM</span> <span class="kw">MLOps</span></p></article>
+
+<article class="card trk" data-t="fe"><h3>Frontend</h3>
+<h4>Bring</h4><p>A live site on your phone, fast and responsive, plus its repository. Know your Lighthouse score.</p>
+<div class="tpl"><p id="p-fe">Hi, I'm <b>name</b>, a frontend developer. I built a dashboard in React that loads in under a second on mobile and works with a screen reader. I saw your <b>customer app</b>, and I'd like to work on interfaces like that. Are you hiring juniors?</p><button class="copy" data-c="p-fe">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>What happens between typing a URL and seeing the page?<div class="sub">DNS, TCP and TLS, HTTP, parsing HTML and CSS, the render tree, layout, paint.</div></li>
+<li>How would you make a slow page faster?<div class="sub">Measure first; then images, code splitting, caching, fewer re-renders.</div></li>
+<li>Explain state management in React. When do you need a library?<div class="sub">Local state, lifting state up, context, and when shared server state needs a tool.</div></li>
+<li>How do you make a form accessible?<div class="sub">Labels, keyboard use, focus, error messages, contrast.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Frontend Developer</span> <span class="kw">React</span> <span class="kw">Angular</span> <span class="kw">Vue</span> <span class="kw">UI Developer</span> <span class="kw">Web Developer</span></p></article>
+
+<article class="card trk" data-t="be"><h3>Backend</h3>
+<h4>Bring</h4><p>An API with documentation (Swagger or Postman), tests, and a short note on how you designed the database.</p>
+<div class="tpl"><p id="p-be">Hi, I'm <b>name</b>, a backend developer. I built a booking API in <b>Node.js / Django / .NET</b> with tests and caching that handles 500 requests a second. I saw you <b>run payments / logistics systems</b>, and I'd like to work on that. Do you have junior backend roles?</p><button class="copy" data-c="p-be">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>Design the database for an online store.<div class="sub">Tables and keys, an order-items table, indexes, why you'd normalise.</div></li>
+<li>REST or GraphQL: when would you choose each?<div class="sub">Clients' needs, caching, over-fetching, team experience.</div></li>
+<li>How do you stop two users booking the last seat at once?<div class="sub">Transactions, locks or optimistic concurrency, unique constraints.</div></li>
+<li>An endpoint got slow. How do you find out why?<div class="sub">Logs and tracing, slow-query log, EXPLAIN, N+1 queries, caching.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Backend Developer</span> <span class="kw">Node.js</span> <span class="kw">Python</span> <span class="kw">.NET</span> <span class="kw">Java</span> <span class="kw">PHP / Laravel</span> <span class="kw">Software Engineer</span></p></article>
+
+<article class="card trk" data-t="fs"><h3>Full stack</h3>
+<h4>Bring</h4><p>One complete app, deployed, with login, a database and a clean interface. Be ready to explain both halves.</p>
+<div class="tpl"><p id="p-fs">Hi, I'm <b>name</b>, a full-stack developer. I built and deployed a <b>task manager</b> with React, an API and PostgreSQL, and 40 people use it. I saw your <b>product</b>, and I'd like to build features end to end. Are you hiring juniors?</p><button class="copy" data-c="p-fs">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>How does login work in your app, from form to database?<div class="sub">Password hashing, sessions or tokens, where tokens are stored, expiry.</div></li>
+<li>Where should validation happen: client or server?<div class="sub">Both: client for experience, server for security.</div></li>
+<li>How did you deploy it, and how would it handle ten times the users?<div class="sub">Hosting, environment variables, database indexes, caching, a CDN.</div></li>
+<li>Tell me about a bug that took you a long time to find.<div class="sub">How you narrowed it down, what fixed it, what you changed after.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Full Stack Developer</span> <span class="kw">MERN</span> <span class="kw">Software Engineer</span> <span class="kw">Web Developer</span></p></article>
+
+<article class="card trk" data-t="data"><h3>Data</h3>
+<h4>Bring</h4><p>A dashboard or pipeline with real data: where the data came from, how you cleaned it, and one decision it supports.</p>
+<div class="tpl"><p id="p-data">Hi, I'm <b>name</b>, a data <b>analyst / engineer</b>. I built a pipeline that loads 1 million sales rows a day into a warehouse, and a Power BI dashboard on top. I saw you <b>work with a lot of customer data</b>, and I'd like to help with that. Do you hire juniors?</p><button class="copy" data-c="p-data">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>Find the second-highest salary in each department in SQL.<div class="sub">A window function such as DENSE_RANK, partitioned by department.</div></li>
+<li>What's the difference between ETL and ELT?<div class="sub">Where the transformation happens, and why warehouses made ELT common.</div></li>
+<li>How do you handle missing values?<div class="sub">Find out why they're missing first; then drop, fill or flag.</div></li>
+<li>Explain a star schema.<div class="sub">Fact and dimension tables, and why it makes reporting simpler.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Data Analyst</span> <span class="kw">Data Engineer</span> <span class="kw">BI Developer</span> <span class="kw">Power BI</span> <span class="kw">ETL</span> <span class="kw">SQL</span></p></article>
+
+<article class="card trk" data-t="ops"><h3>DevOps / Cloud</h3>
+<h4>Bring</h4><p>A repository with a CI/CD pipeline, a Dockerfile and infrastructure as code, plus a diagram of what it deploys.</p>
+<div class="tpl"><p id="p-ops">Hi, I'm <b>name</b>, a DevOps engineer. I built a pipeline that tests and deploys an app to <b>AWS / Azure</b> with Docker and Terraform in 6 minutes. I saw you <b>run cloud services for many clients</b>, and I'd like to work on that. Do you hire juniors?</p><button class="copy" data-c="p-ops">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>What's the difference between a container and a virtual machine?<div class="sub">Shared kernel, start-up time, isolation, when to use each.</div></li>
+<li>Walk me through a CI/CD pipeline you'd set up.<div class="sub">Build, test, scan, deploy to staging, approval, production, rollback.</div></li>
+<li>A service is down at 2 AM. What do you do?<div class="sub">Check monitoring and logs, roll back if needed, communicate, write a post-mortem.</div></li>
+<li>How do you keep secrets out of code?<div class="sub">A secrets manager, environment variables, scanning, rotating keys.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">DevOps Engineer</span> <span class="kw">Cloud Engineer</span> <span class="kw">Site Reliability</span> <span class="kw">Platform Engineer</span> <span class="kw">Kubernetes</span> <span class="kw">AWS / Azure</span></p></article>
+
+<article class="card trk" data-t="sec"><h3>Cybersecurity</h3>
+<h4>Bring</h4><p>Write-ups of labs or CTFs you solved, certifications in progress, and one finding you can explain simply.</p>
+<div class="tpl"><p id="p-sec">Hi, I'm <b>name</b>, working in cybersecurity. I've solved <b>40</b> labs on <b>TryHackMe / HackTheBox</b> and wrote up a web app test that found 3 issues, including an SQL injection. I saw you <b>run a SOC / security services</b>, and I'd like to start there. Do you hire juniors?</p><button class="copy" data-c="p-sec">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>Explain the CIA triad with an example of each.<div class="sub">Confidentiality, integrity, availability, each with a real attack.</div></li>
+<li>How does SQL injection work, and how do you prevent it?<div class="sub">Parameterised queries, least-privilege database users, input validation.</div></li>
+<li>You see many failed logins from one IP. What do you do?<div class="sub">Check the logs and scope, block or rate-limit, escalate, document.</div></li>
+<li>What's the difference between IDS and IPS?<div class="sub">Detect and alert, compared with detect and block.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">SOC Analyst</span> <span class="kw">Security Engineer</span> <span class="kw">Penetration Tester</span> <span class="kw">Network Security</span> <span class="kw">PKI</span> <span class="kw">GRC</span></p></article>
+
+<article class="card trk" data-t="mob"><h3>Mobile</h3>
+<h4>Bring</h4><p>An app installed on your phone, or a store link, plus screenshots and the repository.</p>
+<div class="tpl"><p id="p-mob">Hi, I'm <b>name</b>, a mobile developer. I built a <b>Flutter / Kotlin / Swift</b> app that works offline and syncs when back online, and it has <b>500</b> downloads. I saw your <b>app</b>, and I'd like to work on it. Are you hiring juniors?</p><button class="copy" data-c="p-mob">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>Explain the app lifecycle on Android or iOS.<div class="sub">States such as created, started, resumed and paused, and what to save when.</div></li>
+<li>How do you make an app work offline?<div class="sub">A local database, a sync queue, resolving conflicts.</div></li>
+<li>How do you keep a long list scrolling smoothly?<div class="sub">Recycled views, lazy images, work off the main thread.</div></li>
+<li>Native or cross-platform: how would you choose?<div class="sub">Team skills, performance needs, device features, time to market.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Mobile Developer</span> <span class="kw">Flutter</span> <span class="kw">Android</span> <span class="kw">iOS</span> <span class="kw">React Native</span></p></article>
+
+<article class="card trk" data-t="qa"><h3>QA / Testing</h3>
+<h4>Bring</h4><p>A test plan and an automation project (Selenium, Playwright or Cypress) against a real site, with a bug report you wrote.</p>
+<div class="tpl"><p id="p-qa">Hi, I'm <b>name</b>, a QA engineer. I automated 60 test cases for an online store with <b>Playwright</b>, running in CI, and found 9 bugs before release. I saw you <b>ship software to many clients</b>, and I'd like to help keep it reliable. Do you hire juniors?</p><button class="copy" data-c="p-qa">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>How would you test a login page?<div class="sub">Valid and invalid input, limits, security, accessibility, different browsers.</div></li>
+<li>What's the difference between verification and validation?<div class="sub">Building it right, compared with building the right thing.</div></li>
+<li>What makes a good bug report?<div class="sub">Steps to reproduce, expected and actual results, environment, severity, evidence.</div></li>
+<li>Which tests would you automate first?<div class="sub">Stable, repeated, high-risk paths; not ones that change every week.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">QA Engineer</span> <span class="kw">Software Tester</span> <span class="kw">Test Automation</span> <span class="kw">SDET</span> <span class="kw">Acceptance</span></p></article>
+
+<article class="card trk" data-t="emb"><h3>Embedded / IoT</h3>
+<h4>Bring</h4><p>A hardware project on video: the board, the sensors, the code, and what went wrong on the way.</p>
+<div class="tpl"><p id="p-emb">Hi, I'm <b>name</b>, an embedded engineer. I built a <b>monitoring device on an ESP32</b> that reads 4 sensors and sends data over MQTT on battery for a week. I saw you <b>build robots / devices</b>, and I'd like to work on that. Do you hire juniors?</p><button class="copy" data-c="p-emb">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>What's the difference between polling and interrupts?<div class="sub">CPU use, response time, when each fits.</div></li>
+<li>Compare I2C, SPI and UART.<div class="sub">Wires, speed, number of devices, addressing.</div></li>
+<li>How do you reduce power use on a battery device?<div class="sub">Sleep modes, waking less often, sending less data.</div></li>
+<li>What does the volatile keyword do in C?<div class="sub">Stops the compiler optimising away reads of hardware registers or shared variables.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Embedded Software</span> <span class="kw">Firmware</span> <span class="kw">IoT</span> <span class="kw">Robotics</span> <span class="kw">C / C++</span> <span class="kw">RTOS</span></p></article>
+
+<article class="card trk" data-t="net"><h3>Networks / IT</h3>
+<h4>Bring</h4><p>A lab you built (Packet Tracer, GNS3 or real devices) with a diagram, and your certifications.</p>
+<div class="tpl"><p id="p-net">Hi, I'm <b>name</b>, a network engineer. I'm <b>CCNA</b>-certified and built a lab with 3 VLANs, routing and a firewall, which I can show you. I saw you <b>run networks for large clients</b>, and I'd like to start in your team. Do you hire juniors?</p><button class="copy" data-c="p-net">Copy</button></div>
+<h4>Practice questions</h4><ul>
+<li>Explain the OSI model with an example at each layer.<div class="sub">From cables and switches to HTTP.</div></li>
+<li>What's the difference between TCP and UDP?<div class="sub">Reliability and order, compared with speed; examples of each.</div></li>
+<li>A user can't reach a website. How do you troubleshoot it?<div class="sub">Work up the layers: link, IP, gateway, DNS, then the service.</div></li>
+<li>What is a VLAN, and why use one?<div class="sub">Separating traffic, security, smaller broadcast domains.</div></li></ul>
+<h4>Job titles to search</h4><p><span class="kw">Network Engineer</span> <span class="kw">IT Support</span> <span class="kw">System Administrator</span> <span class="kw">Service Desk</span> <span class="kw">Infrastructure</span></p></article>
+</div>
+<h3 style="margin-top:28px">For every track: two HR questions to practise</h3>
+<ul><li>"Tell me about yourself." <span class="sub">Use your pitch, then one sentence on what you want to learn next.</span></li>
+<li>"Tell me about a time something went wrong in a project." <span class="sub">The situation, what you did, the result, what you'd do differently.</span></li></ul>
+</section>
+
+<section id="after" class="two">
+<div><h2>After the fair</h2><ul class="todo">
+<li><label><input type="checkbox" data-k="a1"><span>The same evening: write down who you met, what you discussed and the next step for each.</span></label></li>
+<li><label><input type="checkbox" data-k="a2"><span>Within 24 hours: send a short LinkedIn message or email to each recruiter (template on the right).</span></label></li>
+<li><label><input type="checkbox" data-k="a3"><span>Apply online to every role they pointed you to, mentioning that you met at the fair.</span></label></li>
+<li><label><input type="checkbox" data-k="a4"><span>One week later: if you've heard nothing, send one polite reminder.</span></label></li>
+<li><label><input type="checkbox" data-k="a5"><span>Fix what the day taught you: a question you couldn't answer, or a skill several companies asked for.</span></label></li>
+</ul></div>
+<div><h2>Follow-up message</h2>
+<div class="tpl"><p id="t-follow">Hi <b>name</b>, thank you for your time at <b>the fair</b> today. I enjoyed hearing about <b>the detail they told you</b>. As we discussed, I've applied for <b>role</b>, and here is the project I showed you: <b>link</b>. I'd be glad to talk more about how I could help the team. Best regards, <b>your name</b></p><button class="copy" data-c="t-follow">Copy</button></div>
+<p class="sub">Short, specific, with one link. Mention a detail from your conversation, so they remember you.</p></div>
+</section>
+
+<section id="ief25"><h2>Worked example: IEF25</h2>
+<div class="panel">
+<h3>ITIDA Employment Fair, 25th edition</h3>
+<p><b>Wednesday 16 December 2026, 10 AM to 4 PM</b>, at Creativa Innovation Hub, Giza (Dokki). Free.</p>
+<ul>
+<li><b>There is no CV collection at the booths.</b> On the day, you apply on the IEF25 jobs page on your phone, using the email you registered with. Applications stay open until 16 January 2027.</li>
+<li>Register online beforehand (registration takes your CV) or at the door. Each edition needs its own registration.</li>
+<li>Bring your national ID, a charged phone, and a short introduction for recruiters.</li>
+<li>Talks and workshops on two stages all day, plus one-to-one CV reviews.</li>
+<li>35 recruiters are listed, two of them online only. The organiser also posts the list on its WhatsApp channel, so it may grow.</li>
+</ul>
+<p class="sub">Source: <a href="https://www.events.ntervento.com/IEF25" target="_blank" rel="noopener">the IEF25 event page</a>, read 14 December 2026. Check it again before you go.</p>
+</div>
+<h3 style="margin-top:28px">The tech employers, by track</h3>
+<p class="sub">Openings were checked on 14 December 2026. Postings close quickly, so open each link again before the fair. "None posted" means none was found online, not that they aren't hiring: ask at the booth. Tracks are a guide based on what each company does.</p>
+<div class="tw"><table id="cos">
+<tr><th>Company</th><th>What they do</th><th>Tracks</th><th>Openings found online</th></tr>
+<tr data-t="be fe data ai sec ops"><td><b><a href="https://fedis.com.eg/careers/" target="_blank" rel="noopener">Fixed Egypt (FEDIS)</a></b></td><td>Digital solutions and cybersecurity, with an AI and data science practice</td><td><div class="chips"><span class="tag" data-t="be">Backend</span><span class="tag" data-t="fe">Frontend</span><span class="tag" data-t="data">Data</span><span class="tag" data-t="ai">AI</span><span class="tag" data-t="sec">Security</span><span class="tag" data-t="ops">DevOps</span></div></td><td>Data Engineer, Backend Developer and FrontEnd Developer on its careers page (0 to 3 years for the first two). Its application form lists other roles too, including Network Security Engineer, SOC Engineer, PKI Engineer, DevOps, Java Developer and Internship. Ask which are open.</td></tr>
+<tr data-t="be ai data ops"><td><b><a href="https://opportunities.vodafone.com/search/?q=VOIS&amp;locationsearch=Cairo" target="_blank" rel="noopener">VOIS</a></b></td><td>Vodafone's shared technology and services centre</td><td><div class="chips"><span class="tag" data-t="be">Backend</span><span class="tag" data-t="ai">AI</span><span class="tag" data-t="data">Data</span><span class="tag" data-t="ops">Cloud</span></div></td><td>Senior Software Engineer (Python + AI) and Senior Data Engineer, both live, both for 3+ years. Ask about graduate programmes.</td></tr>
+<tr data-t="qa be"><td><b><a href="https://careers.majidalfuttaim.com/global/en/search-results?keywords=Egypt" target="_blank" rel="noopener">Majid Al Futtaim Global Solutions</a></b></td><td>Shared services for a retail and real-estate group</td><td><div class="chips"><span class="tag" data-t="qa">QA</span><span class="tag" data-t="be">Architecture</span></div></td><td>Solution Architect and Senior Acceptance Associate, both live and senior. Ask about junior roles.</td></tr>
+<tr data-t="be fe fs data ops qa"><td><b><a href="https://careers.ejada.com/" target="_blank" rel="noopener">ejada Systems</a></b></td><td>IT services and digital transformation, with a Cairo centre</td><td><div class="chips"><span class="tag" data-t="be">Backend</span><span class="tag" data-t="fe">Frontend</span><span class="tag" data-t="fs">Full stack</span><span class="tag" data-t="data">Data</span><span class="tag" data-t="ops">DevOps</span><span class="tag" data-t="qa">QA</span></div></td><td>None posted on its job site on 14 December.</td></tr>
+<tr data-t="ai emb"><td><b><a href="https://gateintech.com/" target="_blank" rel="noopener">GateIn Technology</a></b></td><td>Robotics, AI and quantum computing, based in Dokki</td><td><div class="chips"><span class="tag" data-t="emb">Embedded</span><span class="tag" data-t="ai">AI</span></div></td><td>No careers page found.</td></tr>
+<tr data-t="ai fs be mob"><td><b><a href="https://clusterapp.net/" target="_blank" rel="noopener">Cluster</a></b></td><td>AI software for pharmacy supply chains, a start-up</td><td><div class="chips"><span class="tag" data-t="ai">AI</span><span class="tag" data-t="fs">Full stack</span><span class="tag" data-t="be">Backend</span><span class="tag" data-t="mob">Mobile</span></div></td><td>No careers page found.</td></tr>
+<tr data-t="net"><td><b><a href="https://te.eg/en/about-te/careers-and-training/jobs" target="_blank" rel="noopener">Telecom Egypt (WE)</a></b></td><td>National telecom operator</td><td><div class="chips"><span class="tag" data-t="net">Networks</span></div></td><td>Three telecom and electrical engineering jobs, all past their listed expiry date (12/03/2026).</td></tr>
+<tr data-t="net"><td><b><a href="https://www.smarttech-ito.com/" target="_blank" rel="noopener">Smart Info Plus</a></b></td><td>Fibre, leased-line and network installation</td><td><div class="chips"><span class="tag" data-t="net">Networks</span></div></td><td>Not checked.</td></tr>
+<tr data-t="net be"><td><b><a href="https://atain.com/" target="_blank" rel="noopener">Atain</a></b></td><td>Travel and customer-experience outsourcing with some tech services (formerly IGT Solutions)</td><td><div class="chips"><span class="tag" data-t="net">IT</span></div></td><td>Not checked. Ask whether the Cairo site has tech roles.</td></tr>
+</table></div>
+<h3 style="margin-top:28px">The other 26 exhibitors</h3>
+<div class="tw"><table>
+<tr><th>Type</th><th>Exhibitors</th><th>Worth a stop?</th></tr>
+<tr><td>Customer-experience outsourcing</td><td>Concentrix, Intouchcx, iSON Xperiences, Konecta, Raya CX, Xceed</td><td>Mostly contact-centre roles. Some have IT support, data and workforce-planning teams, so ask if that's your track.</td></tr>
+<tr><td>Recruiters and job boards</td><td>MOHR, Profits Square, Qsource, Tanqeeb, SmarterATS (hiring software)</td><td>A quick stop: ask which clients hire for your track.</td></tr>
+<tr><td>Associations</td><td>Chamber of Information Technology (CIT), DETGD, EiTESAL</td><td>Not employers, but ask about training and internship programmes.</td></tr>
+<tr><td>Tech-adjacent, not researched</td><td>Click ITS, Qualidev (market intelligence, no jobs listed), Tadween, Injaz Consulting, Asl AlHolool</td><td>Check their LinkedIn pages before the day.</td></tr>
+<tr><td>Other industries</td><td>Accurate Management, Enpal Egypt (solar), etax, Swarms Agency (marketing), Wadi Group (agri-food)</td><td>Skip unless they mention a digital team.</td></tr>
+<tr><td>Online only</td><td>Crossworkers, Microsystem AI</td><td>Not at a booth; look them up online.</td></tr>
+</table></div>
+<p class="sub">Researched with <a href="https://github.com/radwahamada1/boothwise" target="_blank" rel="noopener">Boothwise</a> on 14 December 2026. Company descriptions come from each company's website; nothing here is about any one person's CV.</p>
+</section>
+
+<div class="foot sub"><p>Made with <a href="https://github.com/radwahamada1/boothwise" target="_blank" rel="noopener">Boothwise</a>, a free job fair planner for any AI agent. It builds a plan like this one for your own CV and any fair. Practice questions are written for practice, not taken from any company.</p></div>
+</main>
+<script>
+const $=(s,r=document)=>[...r.querySelectorAll(s)],K="bw-guide-";
+function prog(){const b=$(".todo input"),d=b.filter(x=>x.checked);const p=document.querySelector(".prog");p.querySelector("span").textContent=d.length+" of "+b.length+" done";const g=p.querySelector("progress");g.max=b.length;g.value=d.length}
+$(".todo input").forEach(el=>{try{el.checked=localStorage.getItem(K+el.dataset.k)==="1"}catch(_){}el.addEventListener("change",()=>{try{localStorage.setItem(K+el.dataset.k,el.checked?"1":"0")}catch(_){}prog()})});prog();
+function pick(t){$(".tracks button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));$(".trk").forEach(a=>a.hidden=t!=="all"&&a.dataset.t!==t);
+$("#cos tr[data-t]").forEach(r=>r.classList.toggle("dim",t!=="all"&&!r.dataset.t.split(" ").includes(t)));$("#cos .tag").forEach(g=>g.classList.toggle("on",g.dataset.t===t));try{localStorage.setItem(K+"track",t)}catch(_){}}
+$(".tracks button").forEach(b=>b.onclick=()=>pick(b.dataset.t));
+let saved="all";try{saved=localStorage.getItem(K+"track")||"all"}catch(_){}if(document.querySelector('.tracks [data-t="'+saved+'"]'))pick(saved);
+$(".copy").forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c);let ok=false;try{await navigator.clipboard.writeText(t.textContent);ok=true}catch(_){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand("copy")}catch(_){}}b.textContent=ok?"Copied":"Selected";setTimeout(()=>b.textContent="Copy",1600)});
+addEventListener("beforeprint",()=>pick("all"));
+</script></body></html>
