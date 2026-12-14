@@ -18,9 +18,9 @@ Give it a job fair's link and your CV. It tells you which booths to visit, which
 
 ---
 
-## The job fair playbook
+## Example: IEF25 company guide
 
-New to job fairs? Read [The tech job fair playbook](https://radwahamada1.github.io/boothwise/guide/), a free guide for developers of any specialization. It covers what to prepare, a 30-second pitch, what to ask at each booth, practice questions for 11 tracks from AI to networks, and how to follow up. It uses ITIDA's IEF25 as a worked example. No install needed.
+Going to ITIDA's IEF25? Read the [IEF25 company guide for tech developers](https://radwahamada1.github.io/boothwise/guide/), a free page for any tech track. It profiles each tech employer at the fair (what they do, which roles are posted and whether they're confirmed open, and what to ask at the booth), followed by a prep checklist, a pitch template, short practice questions and follow-up steps. No install needed.
 
 ## The problem
 
