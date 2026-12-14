@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Boothwise shared plan</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%2236%22%20height%3D%2242%22%20rx%3D%229%22%20fill%3D%22%232836d9%22/%3E%3Crect%20x%3D%2218%22%20y%3D%228%22%20width%3D%2212%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23ffffff%22/%3E%3Cpath%20d%3D%22M15%2036V27.5a4%204%200%200%201%204-4h10a4%204%200%200%200%204-4V19%22%20fill%3D%22none%22%20stroke%3D%22%23d8f24a%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2236%22%20r%3D%224%22%20fill%3D%22%23d8f24a%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2219%22%20r%3D%224.5%22%20fill%3D%22%23d8f24a%22/%3E%3C/svg%3E"><style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--soft:light-dark(#f1f2f0,#1b1d20);--card:light-dark(#fff,#17191c);--ink:light-dark(#15171a,#eef0ee);--mute:light-dark(#595e63,#a3a9ad);--line:light-dark(#dcdfdb,#30343a);
+--brand:light-dark(#2836d9,#4552f0);--link:light-dark(#2836d9,#a3acff);--lime:#d8f24a;--ok:light-dark(#12613a,#86dba8);--okb:light-dark(#dcf3e4,#15372a);--fair:light-dark(#2836d9,#b9c0ff);--fairb:light-dark(#e6e8ff,#262c66);--warn:light-dark(#754b00,#f0c777);--warnb:light-dark(#fbeccb,#3b2e14);--bad:light-dark(#98281f,#f5a69e);--badb:light-dark(#fbe1de,#432422)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,.logo,.num,.key b{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:-.015em}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.06;margin:0;font-weight:700;text-wrap:balance}h2{font-size:1.5rem;line-height:1.2;margin:0 0 14px}h3{margin:0;font-size:1.35rem;line-height:1.2}h4{margin:20px 0 6px;font-size:1rem}h5{margin:14px 0 2px;font-size:.95rem}h5 i{font-weight:400;font-style:normal;color:var(--mute)}
+p{margin:8px 0}a{color:var(--link);text-underline-offset:3px}ul,ol{margin:4px 0;padding-left:20px}li{margin:5px 0}
+.sub,.src,.none{color:var(--mute);font-size:.9rem}.src a{margin-right:6px}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}.top div.row{max-width:1120px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none}.mark{width:36px;height:36px;flex:none}.prog{font-size:.9rem;color:var(--mute);display:flex;align-items:center;gap:10px}.prog progress{width:84px;height:8px;border:0;border-radius:4px;overflow:hidden;background:var(--line);accent-color:var(--brand)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--brand)}
+main{max-width:1120px;margin:auto;padding:20px 16px 72px}main>section{margin-top:48px}
+.hero{background:#2836d9;color:#fff;border-radius:24px;padding:22px 24px 28px;position:relative;margin-top:0!important}.slot{display:block;width:76px;height:12px;border-radius:6px;background:var(--bg);margin:0 auto 24px}.hero a{color:#fff}.when{margin:12px 0 0;font-size:1.05rem;max-width:62ch}
+.nums{display:flex;flex-wrap:wrap;gap:8px 12px;margin:22px 0 0;padding:0;list-style:none}.nums li{margin:0;padding:6px 14px;border-radius:99px;border:1px solid #ffffff73}.nums li.hi{background:var(--lime);color:#15171a;border-color:var(--lime);font-weight:600}
+.notes{margin-top:16px;color:var(--mute)}
+.route{list-style:none;margin:0;padding:0}.route li{margin:0;position:relative;display:grid;grid-template-columns:44px 1fr auto;gap:12px;padding:10px 0;align-items:start}.route li:not(:last-child)::before{content:"";position:absolute;left:20px;top:50px;bottom:-12px;width:4px;background:var(--line)}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:1.15rem;flex:none;position:relative}.route a.go{font-weight:700;font-size:1.1rem;color:inherit;text-decoration:none;display:block}.route a.go:hover{text-decoration:underline}.route .first .num{background:var(--lime);color:#15171a}.route li.done .num{background:var(--okb);color:var(--ok)}.route li.done a.go{text-decoration:line-through;color:var(--mute)}
+.pts{font-weight:700;font-variant-numeric:tabular-nums;padding-top:2px}
+.two{display:grid;gap:40px}.ready{display:grid;gap:20px}.say{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}.say h4{margin:0}.say p{font-size:1.05rem}.todo{list-style:none;padding:0}.todo li{margin:0}.todo label,.chk{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:9px 0;cursor:pointer}input[type=checkbox]{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--brand)}.todo input:checked+span{text-decoration:line-through;color:var(--mute)}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);color:inherit;cursor:pointer}button:hover{border-color:var(--link)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cards{display:grid;gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}.card>header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}.ttl{flex:1 1 150px}.band{font-size:.9rem;font-weight:600;border-radius:99px;padding:4px 12px;background:var(--soft)}.band.first{background:var(--lime);color:#15171a}
+.track{display:flex;gap:2px;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.track .f,.dot.f{background:var(--brand)}.track .h,.dot.h{background:light-dark(#8aa000,#d8f24a)}.meter{margin:14px 0}.key{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:.9rem;color:var(--mute);margin-top:6px}.key b{font-size:1.25rem;color:var(--ink);margin-right:-6px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.job{border-top:1px solid var(--line);padding:12px 0}.job p{margin:4px 0}.jt{font-weight:600;margin-top:6px}.how{margin-top:6px}.job details{border:0}.job summary{font-weight:400;color:var(--link);justify-content:flex-start;min-height:44px;padding:9px 0}.in>.job:first-child{border:0;padding-top:0}.chip{display:inline-block;border-radius:99px;padding:2px 11px;font-size:.875rem;font-weight:600}.confirmed{color:var(--ok);background:var(--okb)}.chip.fair{color:var(--fair);background:var(--fairb)}.seen,.unverified{color:var(--warn);background:var(--warnb)}.closed{color:var(--bad);background:var(--badb)}
+.mores{margin-top:14px}details{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:48px;padding:12px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:6px 5px 0 0;flex:none}details[open]>summary::after{transform:rotate(-135deg);margin-top:11px}.in{padding-bottom:16px}
+dl{margin:0}dt{font-weight:600;margin-top:10px}dd{margin:0}.card>footer{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:14px}.chk{flex:none;font-weight:600}textarea,input[type=search]{flex:1;font:inherit;width:100%;min-height:44px;background:var(--soft);color:inherit;border:1px solid transparent;border-radius:12px;padding:9px 13px;field-sizing:content}input[type=search]{max-width:420px;field-sizing:fixed}
+.others{list-style:none;padding:0;margin:14px 0 0}.others li{margin:0;padding:11px 0;border-top:1px solid var(--line)}.others a{font-weight:600}
+@media(min-width:900px){.two{grid-template-columns:1.25fr 1fr;gap:64px}.hero{padding:24px 44px 40px}.cards{grid-template-columns:1fr 1fr}.card{padding:24px}.others{columns:2;column-gap:40px}.others li{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.bar,.card>footer,.copy,input[type=search]{display:none!important}.cards,.two{display:block}.card{margin-bottom:16px}.hero{background:none;color:#000;padding:0}.hero a{color:#000}}
+
+.shared{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:.9rem;color:var(--mute);margin:0 0 16px}main>section.hero{margin-top:0}</style></head>
+<body id="top"><div class="top"><div class="row"><a class="logo" href="https://github.com/radwahamada1/boothwise" target="_blank" rel="noopener"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="3" width="36" height="42" rx="9" fill="var(--brand)"/><rect x="18" y="8" width="12" height="4" rx="2" fill="var(--bg)"/><path d="M15 36V27.5a4 4 0 0 1 4-4h10a4 4 0 0 0 4-4V19" fill="none" stroke="var(--lime)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="36" r="4" fill="var(--lime)"/><circle cx="33" cy="19" r="4.5" fill="var(--lime)"/></svg>Boothwise</a></div></div>
+<div id="app"><main><p class="sub">Opening the plan…</p></main></div><script>"use strict";
+// Boothwise shared-plan viewer. The plan arrives as compressed JSON after "#p1." in the address.
+// It is shown with textContent only: nothing from the link is ever treated as HTML or code.
+const STALE_DAYS = 3;
+const STATUS = {confirmed: "Confirmed open", fair: "Listed for this fair", seen: "Seen in browser", unverified: "Not verified", closed: "Closed"};
+const CAT = {target: "Target role", related: "Related role", internship: "Internship"};
+const ELIG = {yes: "You qualify", stretch: "A stretch", no: "Not for you yet", unclear: "Level not stated"};
+const BAND = {first: "Visit first", worth: "Worth a visit", time: "If you have time"};
+const FACTS = {what: "What it does", products: "Main products", tech: "Technology", ai_work: "AI work", culture: "Culture and environment",
+  reputation: "Reputation", location: "Location", hiring_process: "Hiring process"};
+const S = x => (x === null || x === undefined) ? "" : String(x);
+const A = x => Array.isArray(x) ? x : [];
+
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") el.className = v; else el.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false && k !== "") el.append(k instanceof Node ? k : S(k));
+  return el;
+}
+function link(url, text) {
+  url = S(url);
+  if (!/^https?:\/\/[^\s]+$/i.test(url)) return document.createTextNode(S(text || url));
+  let label = text;
+  if (!label) { try { label = new URL(url).hostname; } catch (_) { label = url; } }
+  return h("a", {href: url, target: "_blank", rel: "noopener noreferrer nofollow"}, S(label));
+}
+const srcs = x => h("span", {class: "src"}, A(x && x.sources).map(u => [link(u), " "]));
+const ul = items => items.length ? h("ul", null, items.map(i => h("li", null, i))) : null;
+function more(title, ...body) {
+  body = body.flat().filter(Boolean);
+  return body.length ? h("details", null, h("summary", null, title), h("div", {class: "in"}, body)) : null;
+}
+function status(o) {
+  const st = STATUS[o.status] ? o.status : "unverified";
+  const d = Date.parse(S(o.checked));
+  if (["confirmed", "fair", "seen"].includes(st) && (!d || Date.now() - d >= STALE_DAYS * 864e5))
+    return {st: "unverified", how: "last confirmed " + (S(o.checked) || "on an unknown date") + ", check again"};
+  return {st, how: S(o.how)};
+}
+function opening(o, full) {
+  const s = status(o);
+  const meta = [CAT[o.category], o.location, ELIG[o.eligible]].filter(Boolean).join(" · ");
+  const cv = full ? more("How your CV matches",
+      A(o.matched).length ? [h("h5", null, "You match"), ul(A(o.matched).map(m => [S(m.requirement), h("div", {class: "sub"}, "CV: “" + S(m.cv_quote) + "”")]))] : null,
+      A(o.gaps).length ? [h("h5", null, "Prepare for"), ul(A(o.gaps).map(S))] : null) : null;
+  return h("div", {class: "job"}, h("span", {class: "chip " + s.st}, STATUS[s.st]), h("div", {class: "jt"}, link(o.url, o.title)),
+    h("div", {class: "sub"}, meta), h("p", null, S(o.eligible_reason)), cv,
+    h("div", {class: "sub how"}, "Check: " + s.how + (o.checked ? ", checked " + S(o.checked) : "")));
+}
+function qa(items) { return ul(A(items).map(x => [S(x && x.q !== undefined ? x.q : x), x && x.hint ? h("div", {class: "sub"}, S(x.hint)) : null])); }
+function card(i, c, full) {
+  const sc = c.score || {}, band = BAND[sc.band] ? sc.band : "time";
+  const open = A(c.openings).filter(o => o.eligible !== "no" && status(o).st !== "closed");
+  const rest = A(c.openings).filter(o => !open.includes(o));
+  const wi = c.walk_in || {};
+  const walk = wi.answer === "yes" || wi.answer === "no" ? [wi.answer === "yes" ? "Yes. " : "No. ", S(wi.text), " ", srcs(wi)] : "not stated. Ask at the booth.";
+  const head = [c.booth ? "Booth " + S(c.booth) : "", S(c.industry)].filter(Boolean).join(" · ");
+  const facts = h("dl", null, Object.entries(FACTS).map(([k, label]) => {
+    const f = (c.facts || {})[k];
+    return [h("dt", null, label), f ? h("dd", null, S(f.text), " ", srcs(f)) : h("dd", {class: "none"}, "Nothing reliable found")];
+  }));
+  const prep = [h("h5", null, "Likely to be tested"), ul(A(c.skills).map(S)), h("h5", null, "Reported by candidates"),
+    ul(A(c.reported).map(r => [S(r.text), " ", srcs(r)])) || h("p", {class: "none"}, "No candidate reports found.")];
+  if (full) prep.push(h("h5", null, "HR practice"), qa(c.practice_hr), h("h5", null, "Technical practice"), qa(c.practice_technical));
+  return h("article", {class: "card", id: "c-" + i, "data-band": band},
+    h("header", null, h("span", {class: "num"}, i), h("div", {class: "ttl"}, h("h3", null, S(c.name)), h("div", {class: "sub"}, head, c.careers ? [head ? " · " : "", link(c.careers, "Careers page")] : null)),
+      h("span", {class: "band " + band}, BAND[band])),
+    h("p", null, S(c.reason)),
+    h("div", {class: "meter"}, h("div", {class: "track"}, h("i", {class: "f", style: "width:" + (+sc.fit || 0) + "%"}), h("i", {class: "h", style: "width:" + (+sc.hiring || 0) + "%"})),
+      h("div", {class: "key"}, h("b", null, S(sc.total)), " of 100 ", h("span", null, h("i", {class: "dot f"}), "Fit " + S(sc.fit) + "/60"), h("span", null, h("i", {class: "dot h"}), "Hiring " + S(sc.hiring) + "/40"))),
+    full && c.opener ? h("section", {class: "say"}, h("h4", null, "Open with"), h("p", null, S(c.opener))) : null,
+    h("h4", null, "Roles to ask about"), open.length ? open.map(o => opening(o, full)) : h("p", {class: "none"}, "No matching open role was found. Ask what is coming up."),
+    h("p", {class: "sub"}, "CVs at the booth: ", walk),
+    h("div", {class: "mores"}, more("Roles to mention, not apply for", rest.map(o => opening(o, full))),
+      more("What to ask", full ? ul(A(c.points).map(p => [S(p.say), h("div", {class: "sub"}, "CV: “" + S(p.cv_quote) + "”")])) : null, A(c.ask).length ? [h("h5", null, "Ask the recruiter"), ul(A(c.ask).map(S))] : null),
+      more("Interview preparation", prep), more("About the company", facts)));
+}
+function render(p) {
+  const ev = p.event || {}, cos = A(p.companies), full = !!p.full;
+  document.title = S(ev.name) + " plan (shared)";
+  const nums = A(cos).flatMap(c => A(c.openings)).filter(o => o.eligible !== "no");
+  const n = nums.filter(o => status(o).st === "confirmed").length;
+  const complete = {yes: "All exhibitors considered", no: "Exhibitor list incomplete"}[ev.list_complete] || "Exhibitor list may be incomplete";
+  const route = h("ol", {class: "route"}, cos.map((c, i) => h("li", {class: S(c.score && c.score.band)},
+    h("span", {class: "num"}, i + 1), h("div", null, h("a", {class: "go", href: "#", "data-to": "c-" + (i + 1)}, S(c.name)),
+      h("div", {class: "sub"}, [BAND[c.score && c.score.band], c.booth ? "Booth " + S(c.booth) : "", S(c.score && c.score.why)].filter(Boolean).join(" · "))),
+    h("span", {class: "pts"}, S(c.score && c.score.total)))));
+  const ready = h("div", {class: "ready"},
+    full && p.opener ? h("div", null, h("h2", null, "Introduction"), h("div", {class: "say"}, h("p", null, S(p.opener)))) : null,
+    A(p.before).length ? h("div", null, h("h2", null, "Before the fair"), ul(A(p.before).map(S))) : null,
+    full && A(p.gaps).length ? h("div", null, h("h2", null, "Gaps to be ready for"), ul(A(p.gaps).map(S))) : null);
+  const others = A(p.others);
+  const main = h("main", null,
+    h("p", {class: "shared"}, "A shared Boothwise plan, researched " + (S(ev.researched_on) || "on an unknown date") + ". It is a snapshot: job statuses older than " + STALE_DAYS + " days show as not verified. Anyone can make a link like this, so trust it as much as you trust the person who sent it."),
+    h("section", {class: "hero"}, h("span", {class: "slot"}), h("h1", null, S(ev.name)),
+      h("p", {class: "when"}, [S(ev.dates), S(ev.venue)].filter(Boolean).join(" · "), h("br"), "Looking for: " + S(p.role)),
+      h("ul", {class: "nums"}, h("li", {class: "hi"}, n + " open online, confirmed"), h("li", null, cos.length + " companies researched"), h("li", null, S(ev.total) + " listed"), h("li", null, complete))),
+    h("div", {class: "notes"}, ul(A(ev.notes).map(x => [S(x.text), " ", srcs(x)])), h("p", {class: "sub"}, link(ev.url, "Event page"))),
+    h("section", {class: "two"}, h("div", null, h("h2", null, "The route"), route), ready),
+    h("section", null, h("h2", null, "Companies to visit"), h("div", {class: "cards"}, cos.map((c, i) => card(i + 1, c, full)))),
+    others.length ? h("section", null, h("h2", null, "Other exhibitors"), h("ul", {class: "others"}, others.map(c =>
+      h("li", null, c.website ? link(c.website, c.name) : h("b", null, S(c.name)), " ", h("span", {class: "sub"}, S(c.industry)),
+        h("div", {class: "sub"}, S(c.why), c.careers ? [" · ", link(c.careers, "Careers")] : null))))) : null,
+    h("section", null, h("h2", null, "How to read this"), h("p", {class: "sub"}, "Score is out of 100: up to 60 for fit (an AI's judgment of the CV against the company) and up to 40 for hiring (calculated from checked postings). Confirmed open: the posting was found live on the date shown. Listed for this fair: the organiser's page lists it. Not verified: ask before relying on it.")));
+  document.getElementById("app").replaceChildren(main);
+}
+function fail(msg) {
+  document.getElementById("app").replaceChildren(h("main", null, h("section", {class: "hero"}, h("span", {class: "slot"}), h("h1", null, "Boothwise shared plan"), h("p", {class: "when"}, msg))));
+}
+async function start() {
+  const m = /^#p1\.([A-Za-z0-9_-]+)$/.exec(location.hash);
+  if (!m) return fail(location.hash ? "This link is damaged or incomplete. Ask the sender to copy it again, or to send the report file." : "This page shows a job fair plan shared from Boothwise. Open the full link you were sent.");
+  if (!("DecompressionStream" in window)) return fail("This browser is too old to open shared plans. Try a current version of Chrome, Edge, Firefox or Safari.");
+  try {
+    const b = atob(m[1].replace(/-/g, "+").replace(/_/g, "/"));
+    const bytes = Uint8Array.from(b, c => c.charCodeAt(0));
+    const text = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    const p = JSON.parse(text);
+    if (!p || p.v !== 1 || typeof p.event !== "object" || !Array.isArray(p.companies)) throw new Error("bad shape");
+    render(p);
+  } catch (_) {
+    fail("This link is damaged or incomplete. Ask the sender to copy it again, or to send the report file.");
+  }
+}
+// Jump to a card without touching the address: the plan itself lives in the "#" part.
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest("a.go");
+  if (!a) return;
+  e.preventDefault();
+  const t = document.getElementById(a.dataset.to);
+  if (t) t.scrollIntoView({behavior: "smooth", block: "start"});
+});
+addEventListener("hashchange", () => { if (/^#p1\./.test(location.hash)) start(); });
+start();
+</script></body></html>

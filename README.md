@@ -126,7 +126,7 @@ A run takes a few minutes and saves its progress after each company, so it can r
 
 ## What you get
 
-Every run ends with the same two things, whichever AI agent you use.
+Every run ends with the same three things, whichever AI agent you use.
 
 **In the chat**, a structured summary. The script writes it (`summary.md`) and the agent pastes it unchanged, so every user gets the same sections in the same order:
 
@@ -154,6 +154,13 @@ If something is urgent, such as the fair being today, the agent says so in a sen
 | Other exhibitors | Every remaining company with a one-line note, searchable |
 | Checklist | A visited box on each company, saved on your phone, with a progress bar |
 
+**A share link** (in `share.html`) that opens the plan in any browser, so you can send it to a friend, a mentor or a career adviser who doesn't have Boothwise:
+
+- **Nothing is uploaded.** The plan is compressed into the link itself, after the `#`. Browsers never send that part to a server, so the [viewer page](https://radwahamada1.github.io/boothwise/view/) only ever receives an empty request.
+- **No CV details by default.** The shared plan has the route, scores, checked openings, company research and the event details, but leaves out your CV quotes, skill gaps, practice questions and opening lines. Ask your agent for the full version (`jobfair.py share <folder> --full`) if you want to include them.
+- **A snapshot.** Job statuses older than 3 days show as "Not verified" when the link is opened.
+- **Anyone with the link can read it**, so send it only to people you choose. Links are a few thousand characters long; email, WhatsApp and most chat apps keep them whole.
+
 **A run folder** with everything the report was built from:
 
 | File | Purpose |
@@ -164,6 +171,7 @@ If something is urgent, such as the fair being today, the agent says so in a sen
 | `evidence/` | Exact page text saved from the browser, for jobs that could only be seen there |
 | `report.html` | The final page |
 | `summary.md` | The chat summary, in the fixed format |
+| `share.html` | The share link, with a Copy button |
 
 ## How it works
 
@@ -212,7 +220,8 @@ jobfair.py jobs <folder> --company <name> --ats <board> --slug <id> --source <ur
                                                                       read a company's public job board feed
 jobfair.py verify <folder>                                            fetch every posting and decide its status
 jobfair.py check <folder>                                             validate run.json
-jobfair.py report <folder>                                            check, score, and build report.html and summary.md
+jobfair.py report <folder>                                            check, score, and build report.html, summary.md and share.html
+jobfair.py share <folder> [--full] [--viewer <url>]                   rebuild share.html (--full adds CV details)
 ```
 
 ## Limitations
@@ -228,7 +237,8 @@ jobfair.py report <folder>                                            check, sco
 - Your CV stays on your computer. Contact details are removed from `cv.txt`.
 - Web searches contain company and role names only.
 - Boothwise never applies, registers, sends messages or uploads files for you.
-- The report contains lines from your CV, so think before sharing it publicly.
+- The report contains lines from your CV, so think before sharing it publicly. The share link leaves those out unless you ask for them.
+- The share viewer page has a strict content policy: it loads nothing from the web, sends nothing anywhere, and shows link contents as plain text only.
 
 ## Demo
 
@@ -249,7 +259,8 @@ boothwise/
 |       |-- jobfair.py         init, page, jobs, verify, check, report
 |       `-- report.py          builds the report page
 |-- demo/                      video, interactive demo and their sources
-|-- docs/                      screenshots and preview
+|-- docs/                      screenshots, preview, and view/ (the share-link viewer, on GitHub Pages)
+|-- tools/                     viewer.js and build_viewer.py, which builds docs/view/index.html
 |-- AGENTS.md                  instructions for agents that open this repository
 |-- install.py                 installer for Claude Code, Codex, Gemini CLI, Copilot, Cursor
 |-- logo.svg

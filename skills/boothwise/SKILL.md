@@ -5,7 +5,7 @@ argument-hint: <event link> [target role] [CV file]
 license: MIT
 compatibility: Any agent that can run shell commands and read the web. Needs Python 3.10+; pypdf for PDF CVs. A browser tool helps with pages that need JavaScript.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   homepage: https://github.com/radwahamada1/boothwise
 ---
 
@@ -68,7 +68,7 @@ S report <folder>
 ```
 Fix what `check` reports by correcting the data, never by weakening it: drop a claim you can't source. If an opening you saw comes back unverified, read its page in a browser and save the page's text exactly as read (never retyped or shortened) to `evidence/<name>.txt`, set `evidence_file`, and verify again. It becomes "seen in browser", never "confirmed": present it that way.
 
-`report` writes two files: `report.html`, the full plan, and `summary.md`, the chat answer. Every run ends with both, whatever the user asked: a short question still gets the plan.
+`report` writes three files: `report.html`, the full plan; `summary.md`, the chat answer; and `share.html`, a page holding a link that opens the plan in any browser, for people who don't have Boothwise. Every run ends with them, whatever the user asked: a short question still gets the plan.
 
 ## 6. Answer
 
@@ -76,6 +76,8 @@ Every user gets the same structure, so the answer is never written freehand:
 
 1. If something is urgent (the fair is today or tomorrow, registration closes soon, the event already happened), say it first, in one or two sentences.
 2. Then paste `summary.md` whole, as Markdown. Don't rewrite, reorder, shorten or add to its sections; if a section is wrong, fix `run.json` and run `report` again.
-3. Then show the user `report.html` (your file-sharing tool if you have one, else its full path). It is one self-contained file, so they can copy it to their phone and open it offline at the fair. If you can publish private pages, offer to; it contains CV details, so wait for a yes and never make it public.
+3. Then show the user `report.html` (your file-sharing tool if you have one, else its full path). It is one self-contained file, so they can copy it to their phone and open it offline at the fair.
+
+**Sharing.** The plan travels inside the link in `share.html`, after the `#`, which browsers never send to a server: nothing is uploaded, and the user decides who gets it. By default it leaves out CV quotes, skill gaps, practice questions and opening lines. Only if the user asks for those too, run `S share <folder> --full`, and say that anyone with that link can read them. Never paste or retype the link yourself: it is thousands of characters long, and a copy that is off by one character won't open. Give the user `share.html` (or its path) instead.
 
 Answer follow-up questions normally, from `run.json` and the report.

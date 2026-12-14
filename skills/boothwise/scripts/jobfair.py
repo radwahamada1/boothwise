@@ -5,7 +5,8 @@
   jobs    read a company's public job board feed and record what is really listed
   verify  fetch every posting in run.json and decide its status
   check   validate run.json
-  report  check, score, and build report.html and summary.md (the chat answer)
+  report  check, score, and build report.html, summary.md (the chat answer) and share.html
+  share   rebuild share.html: a link that opens the plan in any browser, nothing installed (--full adds CV details)
 
 An opening's status comes only from receipts.json, which only this script writes.
 Standard library only; pypdf is used for PDF CVs when installed.
@@ -31,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 UA = "Mozilla/5.0 (compatible; boothwise/1.0)"
 MAX_BYTES = 40_000_000
 STALE_DAYS = 3
+VIEWER = "https://radwahamada1.github.io/boothwise/view/"  # override with --viewer or BOOTHWISE_VIEWER
 CLOSED = [
     "no longer accepting applications", "no longer available", "no longer open", "position has been filled",
     "job has expired", "this job is closed", "job is closed", "posting has closed", "applications are closed",
@@ -614,9 +616,7 @@ def score(c, receipts):
 
 # ---------- main ----------
 
-def cmd_report(a):
-    import report
-    d = Path(a.dir)
+def scored(d):
     run, receipts = load(d / "run.json"), load(d / "receipts.json", {})
     errs = problems(run, (d / "cv.txt").read_text(encoding="utf-8"))
     if errs:
@@ -628,16 +628,45 @@ def cmd_report(a):
             o["check"] = status_of(c, o, receipts)
     order = {"first": 0, "worth": 1, "time": 2}
     deep.sort(key=lambda c: (order[c["score"]["band"]], -c["score"]["total"], c["name"]))
+    return run, deep, [c for c in run["companies"] if c["tier"] != "deep"]
+
+
+def cmd_report(a):
+    import report
+    d = Path(a.dir)
+    run, deep, listed = scored(d)
     out = d / "report.html"
-    out.write_text(report.build(run, deep, [c for c in run["companies"] if c["tier"] != "deep"], FACTS), encoding="utf-8")
-    listed = [c for c in run["companies"] if c["tier"] != "deep"]
+    out.write_text(report.build(run, deep, listed, FACTS), encoding="utf-8")
+    share = write_share(d, run, deep, listed, None, False)
     sm = d / "summary.md"
-    sm.write_text(report.summary(run, deep, listed, out.resolve()), encoding="utf-8")
+    sm.write_text(report.summary(run, deep, listed, out.resolve(), share.resolve()), encoding="utf-8")
     print(out)
     print(sm)
+    print(share)
     for i, c in enumerate(deep, 1):
         s = c["score"]
         print(f"{i}. {c['name']}: {s['total']} (fit {s['fit']}/60, hiring {s['hiring']}/40, {s['why']})")
+
+
+def write_share(d, run, deep, listed, viewer, full):
+    import os
+    import report
+    viewer = viewer or os.environ.get("BOOTHWISE_VIEWER") or VIEWER
+    if not re.match(r"https://[^\s#]+/$", viewer):
+        raise Fail("the viewer must be an https address ending in /")
+    data = report.share_data(run, deep, listed, full=full)
+    link = report.share_link(data, viewer)
+    out = d / "share.html"
+    out.write_text(report.share_page(link, data), encoding="utf-8")
+    return out
+
+
+def cmd_share(a):
+    d = Path(a.dir)
+    out = write_share(d, *scored(d), a.viewer, a.full)
+    print(out)
+    print(f"{'Full plan, with CV details' if a.full else 'No CV details'}. "
+          "Give the user share.html; never copy the link into chat yourself.")
 
 
 def main():
@@ -656,6 +685,9 @@ def main():
     p.add_argument("--source", required=True, help="company page that links to this job board")
     p.add_argument("--match", default=r"\b(AI|ML|LLM|NLP|data|machine|deep|learning|intern\w*|trainee|graduate|junior|python|software|backend)\b")
     p.add_argument("--max", type=int, default=60)
+    p = sub.add_parser("share")
+    p.add_argument("dir"), p.add_argument("--full", action="store_true", help="also include CV quotes, gaps and practice questions")
+    p.add_argument("--viewer", help="address of your own copy of the viewer page")
     for n in ("verify", "check", "report"):
         sub.add_parser(n).add_argument("dir")
     a = ap.parse_args()

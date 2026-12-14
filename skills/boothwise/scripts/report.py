@@ -197,7 +197,7 @@ def mlink(url, text):
     return f"[{md(text)}]({url})" if re.match(r"https?://", str(url or "")) and " " not in str(url) else md(text)
 
 
-def summary(run, deep, listed, report_path):
+def summary(run, deep, listed, report_path, share_path=None):
     ev, plan, prof = run["event"], run.get("plan") or {}, run["profile"]
     out = [f"# {md(ev['name'])}: your Boothwise plan", ""]
     meta = [x for x in (ev.get("dates"), ev.get("venue")) if x]
@@ -258,4 +258,76 @@ def summary(run, deep, listed, report_path):
 
     out += ["---", f"Full plan, with company research, interview prep and a visited checklist: `{report_path}`. "
             "It is one file that works offline: copy it to your phone."]
+    if share_path:
+        out += ["", f"To share the plan, open `{share_path}` and copy its link. Anyone can open it in a browser, with nothing "
+                "installed. It leaves out your CV quotes and gaps; anyone with the link can read the rest."]
     return "\n".join(out) + "\n"
+
+
+# ---------- share link ----------
+# The plan travels as compressed JSON after the "#" of a link to a static viewer page.
+# Browsers never send the part after "#" to a server, so nothing is uploaded.
+
+def _src(x):
+    return [u for u in (x or {}).get("sources", []) if re.match(r"https?://", str(u))]
+
+
+def share_data(run, deep, listed, full=False):
+    """Plain data for the viewer. Without full, nothing taken from the CV is included."""
+    ev, plan = run["event"], run.get("plan") or {}
+    out = {"v": 1, "event": {"name": ev.get("name"), "dates": ev.get("dates"), "venue": ev.get("venue"), "url": ev.get("url"),
+                             "researched_on": ev.get("researched_on"), "list_complete": ev.get("list_complete"),
+                             "total": ev.get("listed_total") or len(run["companies"]),
+                             "notes": [{"text": n["text"], "sources": _src(n)} for n in ev.get("notes", [])]},
+           "role": run["profile"].get("target_role"), "full": bool(full),
+           "before": list(plan.get("before") or []), "companies": [], "others": []}
+    if full:
+        out["opener"], out["gaps"] = plan.get("opener"), list(plan.get("gaps") or [])
+    for c in deep:
+        iv, pitch, wi = c.get("interview") or {}, c.get("pitch") or {}, c.get("walk_in") or {}
+        x = {"name": c["name"], "industry": c.get("industry"), "booth": c.get("booth"), "careers": c.get("careers_url"),
+             "score": c["score"], "reason": c["fit"]["reason"], "ask": list(pitch.get("ask") or []),
+             "walk_in": {"answer": wi.get("answer", "not_stated"), "text": wi.get("text"), "sources": _src(wi)},
+             "facts": {k: {"text": v["text"], "sources": _src(v)} for k, v in (c.get("facts") or {}).items()},
+             "skills": list(iv.get("skills") or []),
+             "reported": [{"text": r["text"], "sources": _src(r)} for r in iv.get("reported", [])],
+             "openings": []}
+        for o in c.get("openings", []):
+            y = {"title": o["title"], "url": o["url"], "category": o["category"], "location": o.get("location"),
+                 "eligible": o["eligible"], "eligible_reason": o["eligible_reason"],
+                 "status": o["check"]["status"], "how": o["check"].get("how"), "checked": (o["check"].get("checked") or "")[:10]}
+            if full:
+                y["matched"], y["gaps"] = o.get("matched", []), o.get("gaps", [])
+            x["openings"].append(y)
+        if full:
+            x["opener"], x["points"] = pitch.get("opener"), pitch.get("points", [])
+            x["practice_hr"], x["practice_technical"] = iv.get("practice_hr", []), iv.get("practice_technical", [])
+        out["companies"].append(x)
+    out["others"] = [{"name": c["name"], "industry": c.get("industry"), "website": c.get("website"), "why": c.get("why"),
+                      "careers": c.get("careers_url")} for c in listed]
+    return out
+
+
+def share_link(data, viewer):
+    import base64
+    import json
+    import zlib
+    z = zlib.compressobj(9, zlib.DEFLATED, -15)
+    raw = z.compress(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) + z.flush()
+    return viewer + "#p1." + base64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+
+def share_page(link, data):
+    """A local page holding the link, so nobody has to copy 20,000 characters by hand."""
+    what = ("the full plan, including lines from your CV and your skill gaps" if data["full"] else
+            "the route, companies, checked openings and research. Nothing from your CV")
+    return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Share: {e(data["event"]["name"])}</title><link rel="icon" href="{FAVICON}"><style>{CSS}
+.box{{max-width:640px;margin:40px auto;padding:0 16px}}textarea{{width:100%;min-height:120px;font:12px/1.4 ui-monospace,monospace;field-sizing:fixed}}.row{{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}}a.btn{{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:99px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none}}</style></head>
+<body><div class="box"><a class="logo" href="#">{LOGO}{NAME}</a><h1 style="font-size:2rem;margin-top:24px">Share your plan</h1>
+<p>Anyone with this link can open the plan for <b>{e(data["event"]["name"])}</b> in a browser. They don't need Boothwise or an account.</p>
+<p class="sub">It contains {what}. The plan is stored inside the link itself, after the #, so it is not uploaded anywhere. Anyone who has the link can read it, so send it only to people you choose.</p>
+<div class="row"><a class="btn" href="{e(link)}" target="_blank" rel="noopener">Open the shared plan</a><button id="c">Copy link</button></div>
+<textarea id="l" readonly aria-label="Share link">{e(link)}</textarea>
+<p class="sub">{len(link):,} characters long. Email, WhatsApp and most chat apps keep links this long; if one cuts it, send the report file instead.</p></div>
+<script>document.getElementById("c").onclick=async e=>{{const t=document.getElementById("l");try{{await navigator.clipboard.writeText(t.value)}}catch(_){{t.select();document.execCommand("copy")}}e.target.textContent="Copied"}}</script></body></html>'''
