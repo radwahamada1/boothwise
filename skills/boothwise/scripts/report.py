@@ -183,3 +183,79 @@ def build(run, deep, listed, facts):
 <section><h2>How to read this</h2><p class="sub">The route is ordered by priority, not by where booths stand. Score is out of 100: up to 60 for fit (the AI's judgment of your CV against the company) and up to 40 for hiring (calculated from checked postings).</p>
 <p class="sub"><b>Confirmed open:</b> the posting itself was found live on the date shown. <b>Listed for this fair:</b> the organiser's page for that company lists it; some companies list fields rather than exact jobs, so ask. <b>Seen in browser:</b> the AI agent read it but the script could not check it. <b>Not verified:</b> ask before relying on it.</p></section>
 </main><script>{JS}</script></body></html>'''
+
+
+# ---------- chat summary ----------
+# The same structure for every run and every agent. The agent pastes it as its answer.
+
+def md(x):
+    """Plain text for Markdown: one line, no table or link syntax from web text."""
+    return re.sub(r"\s+", " ", str(x if x is not None else "")).replace("|", "/").replace("[", "(").replace("]", ")").strip()
+
+
+def mlink(url, text):
+    return f"[{md(text)}]({url})" if re.match(r"https?://", str(url or "")) and " " not in str(url) else md(text)
+
+
+def summary(run, deep, listed, report_path):
+    ev, plan, prof = run["event"], run.get("plan") or {}, run["profile"]
+    out = [f"# {md(ev['name'])}: your Boothwise plan", ""]
+    meta = [x for x in (ev.get("dates"), ev.get("venue")) if x]
+    if meta:
+        out.append(f"**When and where:** {md(' · '.join(meta))}  ")
+    out.append(f"**Looking for:** {md(prof.get('target_role'))}  ")
+    total = ev.get("listed_total") or len(run["companies"])
+    complete = {"yes": "full list", "no": "list incomplete"}.get(ev.get("list_complete"), "list may still grow")
+    out += [f"**Companies:** {total} listed ({complete}), {len(deep)} researched", ""]
+
+    out += ["## Visit these first", ""]
+    for i, c in enumerate(deep[:3], 1):
+        s = c["score"]
+        best = next((o for o in c.get("openings", []) if o["eligible"] != "no"), None)
+        role = f" Best lead: {mlink(best['url'], best['title'])} ({STATUS[best['check']['status']]}, {ELIG[best['eligible']]})." if best else " No open role found: ask at the booth."
+        out.append(f"{i}. **{md(c['name'])}**, {s['total']}/100, {BAND[s['band']]}. {md((c.get('fit') or {}).get('reason'))}{role}")
+    out.append("")
+
+    if len(deep) > 3:
+        out += ["## The rest of your route", ""]
+        out += [f"{i}. {md(c['name'])}: {c['score']['total']}/100, {BAND[c['score']['band']]}" for i, c in enumerate(deep[3:], 4)]
+        out.append("")
+
+    rows = [(c, o) for c in deep for o in c.get("openings", [])]
+    out += ["## Openings checked", ""]
+    if rows:
+        out += ["| Company | Role | Status | For you |", "|---|---|---|---|"]
+        order = {"confirmed": 0, "fair": 1, "seen": 2, "unverified": 3, "closed": 4}
+        for c, o in sorted(rows, key=lambda r: (order[r[1]["check"]["status"]], r[1]["eligible"] == "no")):
+            out.append(f"| {md(c['name'])} | {mlink(o['url'], o['title'])} | {STATUS[o['check']['status']]} | {ELIG[o['eligible']]} |")
+    else:
+        out.append("No openings were found for the researched companies.")
+    out.append("")
+
+    todo = list(plan.get("before") or [])
+    if todo or ev.get("notes"):
+        out += ["## Before the fair", ""]
+        out += [f"- [ ] {md(x)}" for x in todo]
+        out += [f"- {md(n['text'])} ({', '.join(mlink(u, 'source') for u in n.get('sources', []))})" for n in ev.get("notes", [])]
+        out.append("")
+
+    gaps = []
+    unv = [(c, o) for c, o in rows if o["check"]["status"] in ("unverified", "seen") and o["eligible"] != "no"]
+    gaps += [f"{md(c['name'])}: {md(o['title'])} is {STATUS[o['check']['status']].lower()} ({md(o['check'].get('how', ''))}). Ask before relying on it." for c, o in unv]
+    none = [c for c in deep if not c.get("openings")]
+    if none:
+        gaps.append("No posting found for: " + ", ".join(md(c["name"]) for c in none) + ". Not found is not the same as not hiring.")
+    if not any((c.get("interview") or {}).get("reported") for c in deep):
+        gaps.append("No published interview reports were found; practice questions are written from the postings.")
+    if ev.get("list_complete") != "yes":
+        gaps.append("The exhibitor list may not be complete.")
+    out += ["## What could not be confirmed", ""] + [f"- {g}" for g in gaps] + [""]
+
+    if plan.get("opener"):
+        out += ["## Introduce yourself", "", f"> {md(plan['opener'])}", ""]
+    if plan.get("gaps"):
+        out += ["## Gaps to be ready for", ""] + [f"- {md(g)}" for g in plan["gaps"]] + [""]
+
+    out += ["---", f"Full plan, with company research, interview prep and a visited checklist: `{report_path}`. "
+            "It is one file that works offline: copy it to your phone."]
+    return "\n".join(out) + "\n"

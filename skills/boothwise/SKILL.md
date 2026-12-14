@@ -5,7 +5,7 @@ argument-hint: <event link> [target role] [CV file]
 license: MIT
 compatibility: Any agent that can run shell commands and read the web. Needs Python 3.10+; pypdf for PDF CVs. A browser tool helps with pages that need JavaScript.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   homepage: https://github.com/radwahamada1/boothwise
 ---
 
@@ -68,8 +68,14 @@ S report <folder>
 ```
 Fix what `check` reports by correcting the data, never by weakening it: drop a claim you can't source. If an opening you saw comes back unverified, read its page in a browser and save the page's text exactly as read (never retyped or shortened) to `evidence/<name>.txt`, set `evidence_file`, and verify again. It becomes "seen in browser", never "confirmed": present it that way.
 
-Show the user `report.html`. It is one self-contained file, so they can copy it to their phone and open it offline at the fair. If you can publish private pages, offer to; it contains CV details, so wait for a yes and never make it public.
+`report` writes two files: `report.html`, the full plan, and `summary.md`, the chat answer. Every run ends with both, whatever the user asked: a short question still gets the plan.
 
 ## 6. Answer
 
-Lead with the top 3 to visit and why. Then: confirmed openings (with links), anything to do before the fair (deadlines, registration), and what you could not verify. Keep it short: the report has the rest.
+Every user gets the same structure, so the answer is never written freehand:
+
+1. If something is urgent (the fair is today or tomorrow, registration closes soon, the event already happened), say it first, in one or two sentences.
+2. Then paste `summary.md` whole, as Markdown. Don't rewrite, reorder, shorten or add to its sections; if a section is wrong, fix `run.json` and run `report` again.
+3. Then show the user `report.html` (your file-sharing tool if you have one, else its full path). It is one self-contained file, so they can copy it to their phone and open it offline at the fair. If you can publish private pages, offer to; it contains CV details, so wait for a yes and never make it public.
+
+Answer follow-up questions normally, from `run.json` and the report.

@@ -630,7 +630,11 @@ def cmd_report(a):
     deep.sort(key=lambda c: (order[c["score"]["band"]], -c["score"]["total"], c["name"]))
     out = d / "report.html"
     out.write_text(report.build(run, deep, [c for c in run["companies"] if c["tier"] != "deep"], FACTS), encoding="utf-8")
+    listed = [c for c in run["companies"] if c["tier"] != "deep"]
+    sm = d / "summary.md"
+    sm.write_text(report.summary(run, deep, listed, out.resolve()), encoding="utf-8")
     print(out)
+    print(sm)
     for i, c in enumerate(deep, 1):
         s = c["score"]
         print(f"{i}. {c['name']}: {s['total']} (fit {s['fit']}/60, hiring {s['hiring']}/40, {s['why']})")

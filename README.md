@@ -126,12 +126,22 @@ A run takes a few minutes and saves its progress after each company, so it can r
 
 ## What you get
 
-**In the chat**, a short answer:
+Every run ends with the same two things, whichever AI agent you use.
 
-1. The top 3 companies to visit, and why
-2. Confirmed openings, with direct links
-3. What to do before the fair (registration, deadlines, how many CVs to print)
-4. What could not be verified
+**In the chat**, a structured summary. The script writes it (`summary.md`) and the agent pastes it unchanged, so every user gets the same sections in the same order:
+
+| Section | What it contains |
+|---|---|
+| Header | Event dates and venue, the role you are looking for, how many companies were listed and researched |
+| Visit these first | The top 3 companies, each with its score, the reason, and its best opening with status |
+| The rest of your route | The other researched companies in order, with scores |
+| Openings checked | A table of every opening: company, role (linked), verified status, and whether you qualify |
+| Before the fair | A checklist of to-dos, plus the event's own notes with sources |
+| What could not be confirmed | Unverified openings, companies with no posting found, missing interview reports, an incomplete exhibitor list |
+| Introduce yourself | A short opening line to say at the booths |
+| Gaps to be ready for | Skills several companies ask for that your CV does not show |
+
+If something is urgent, such as the fair being today, the agent says so in a sentence or two before the summary.
 
 **A report page** (`report.html`) with:
 
@@ -153,6 +163,7 @@ A run takes a few minutes and saves its progress after each company, so it can r
 | `cv.txt` | The text of your CV, with contact details removed |
 | `evidence/` | Exact page text saved from the browser, for jobs that could only be seen there |
 | `report.html` | The final page |
+| `summary.md` | The chat summary, in the fixed format |
 
 ## How it works
 
@@ -201,7 +212,7 @@ jobfair.py jobs <folder> --company <name> --ats <board> --slug <id> --source <ur
                                                                       read a company's public job board feed
 jobfair.py verify <folder>                                            fetch every posting and decide its status
 jobfair.py check <folder>                                             validate run.json
-jobfair.py report <folder>                                            check, score and build report.html
+jobfair.py report <folder>                                            check, score, and build report.html and summary.md
 ```
 
 ## Limitations
